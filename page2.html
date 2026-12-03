@@ -97,54 +97,21 @@
   .notice-box { margin-top: 10px; padding: 8px 12px; border-radius: 9px; background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn-ink); font-size: 0.8rem; font-weight: 700; display: none; }
 
   /* COMPACT HIP ROOF LAYOUT (Tool 06: Inputs + Small Readings Left, Sticky Small Diagram Right) */
-  .roof-workbench {
-    display: grid;
-    grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr);
-    gap: 16px;
-    align-items: start;
-  }
-  @media (max-width: 860px) {
-    .roof-workbench { grid-template-columns: 1fr; }
-  }
-  .roof-inputs-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 10px;
-  }
-  @media (max-width: 480px) {
-    .roof-inputs-grid { grid-template-columns: 1fr; }
-  }
+  .roof-workbench { display: grid; grid-template-columns: minmax(0, 1.05fr) minmax(0, 1fr); gap: 16px; align-items: start; }
+  @media (max-width: 860px) { .roof-workbench { grid-template-columns: 1fr; } }
+  .roof-inputs-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+  @media (max-width: 480px) { .roof-inputs-grid { grid-template-columns: 1fr; } }
   .roof-inputs-grid .field { margin-bottom: 0; }
   .roof-inputs-grid .field label { font-size: 0.74rem; margin-bottom: 4px; }
   .roof-inputs-grid input[type="number"] { padding: 6px 9px; font-size: 0.88rem; border-radius: 8px; }
   .roof-toolbar { display: flex; flex-wrap: wrap; gap: 8px; margin: 10px 0; }
   .roof-toolbar .btn, .roof-toolbar .btn-sec { padding: 6px 12px; font-size: 0.8rem; border-radius: 8px; }
-  .roof-readings-grid {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 6px;
-  }
-  @media (max-width: 480px) {
-    .roof-readings-grid { grid-template-columns: 1fr; }
-  }
-  .roof-readings-grid .res-row {
-    padding: 5px 9px;
-    margin-bottom: 0;
-    border-radius: 8px;
-    border-bottom-width: 2px;
-    gap: 6px;
-  }
+  .roof-readings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; }
+  @media (max-width: 480px) { .roof-readings-grid { grid-template-columns: 1fr; } }
+  .roof-readings-grid .res-row { padding: 5px 9px; margin-bottom: 0; border-radius: 8px; border-bottom-width: 2px; gap: 6px; }
   .roof-readings-grid .res-label { font-size: 0.72rem; line-height: 1.25; }
   .roof-readings-grid .res-val { font-size: 0.8rem; white-space: nowrap; }
-  .roof-diagram-card {
-    background: #ffffff;
-    border: 2px solid #60a5fa;
-    border-bottom: 3px solid #2563eb;
-    border-radius: 12px;
-    padding: 11px 12px;
-    position: sticky;
-    top: 72px;
-  }
+  .roof-diagram-card { background: #ffffff; border: 2px solid #60a5fa; border-bottom: 3px solid #2563eb; border-radius: 12px; padding: 11px 12px; position: sticky; top: 72px; }
   .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px; margin-bottom: 8px; padding-bottom: 7px; border-bottom: 1.5px solid #e2e8f0; }
   .diagram-title { font-size: 0.84rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 6px; }
   .diagram-controls { display: flex; flex-wrap: wrap; gap: 4px; }
@@ -321,10 +288,10 @@
       <div class="roof-workbench">
         <div>
           <div class="roof-inputs-grid">
-            <div class="field"><label for="inEmpPan" data-t="lblEmpPan">Emprunt du long pan (m)</label><input type="number" id="inEmpPan" step="0.01" min="0" value="0"></div>
-            <div class="field"><label for="inEmpCroupe" data-t="lblEmpCroupe">Emprunt de la croupe (m)</label><input type="number" id="inEmpCroupe" step="0.01" min="0" value="0"></div>
-            <div class="field"><label for="inEgout" data-t="lblEgout">Longueur totale de la ligne d'égout (m)</label><input type="number" id="inEgout" step="0.01" min="0" value="0"></div>
-            <div class="field"><label for="inHaut" data-t="lblHaut">Hauteur de couronnement H (m)</label><input type="number" id="inHaut" step="0.01" min="0" value="0"></div>
+            <div class="field"><label for="inEmpPan" data-t="lblEmpPan">Emprunt long pan (m)</label><input type="number" id="inEmpPan" step="0.01" min="0" value="0"></div>
+            <div class="field"><label for="inEmpCroupe" data-t="lblEmpCroupe">Emprunt croupe (m)</label><input type="number" id="inEmpCroupe" step="0.01" min="0" value="0"></div>
+            <div class="field"><label for="inEgout" data-t="lblEgout">Ligne d'égout (m)</label><input type="number" id="inEgout" step="0.01" min="0" value="0"></div>
+            <div class="field"><label for="inHaut" data-t="lblHaut">Hauteur H (m)</label><input type="number" id="inHaut" step="0.01" min="0" value="0"></div>
           </div>
 
           <div class="roof-toolbar">
@@ -372,4 +339,118 @@
           </div>
           <div class="diagram-legend">
             <span class="leg-item"><span class="leg-swatch" style="background:#dc2626;height:4.5px;"></span><span data-t="legFaitage">Faîtage</span></span>
-            <span class="leg-item"><span class="leg-swatch" style="background
+            <span class="leg-item"><span class="leg-swatch" style="background:#d97706;height:4.5px;"></span><span data-t="legAretier">Arêtier</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#2563eb;height:3.5px;"></span><span data-t="legChevPan">Chev. pan</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#059669;height:3.5px;"></span><span data-t="legChevCroupe">Chev. croupe</span></span>
+            <span class="leg-item"><span class="leg-swatch" style="background:#7c3aed;height:3.5px;"></span><span data-t="legHauteur">Hauteur H</span></span>
+          </div>
+        </div>
+      </div>
+
+      <div class="tool-meta-grid">
+        <div class="meta-box">
+          <h3 data-t="lblFeatures">Fonctionnalités</h3>
+          <ul class="meta-list">
+            <li data-t="t6F1">Calcul instantané du faîtage, des chevrons et de l'arêtier réel.</li>
+            <li data-t="t6F2">Pentes en degrés et pourcentage plus angles d'aplomb et de pied.</li>
+            <li data-t="t6F3">Schéma SVG interactif (Vue 3D / Vue en plan) mis à jour en direct.</li>
+          </ul>
+        </div>
+        <div class="meta-box">
+          <h3 data-t="lblUse">Utilisation (Use)</h3>
+          <p data-t="t6U1">Destiné aux charpentiers, artisans et bricoleurs pour préparer un tracé, vérifier des longueurs de pièces ou estimer une surface de couverture.</p>
+        </div>
+      </div>
+    </section>
+
+    <article class="between-content">
+      <h3 data-t="faqTitle">Questions fréquentes — Feuille Hebdo, Paie &amp; Charpente</h3>
+      <details class="faq-item" open>
+        <summary data-t="faq3Q">Comment calculer la longueur réelle d'un arêtier de toiture en croupe ?</summary>
+        <p data-t="faq3A">On calcule d'abord sa projection horizontale au sol via Pythagore √(emprunt pan² + emprunt croupe²), puis sa longueur réelle en 3D avec la hauteur H : √(projection² + H²).</p>
+      </details>
+      <details class="faq-item">
+        <summary data-t="faq4Q">Mes heures hebdomadaires sont-elles sauvegardées si je ferme la page ?</summary>
+        <p data-t="faq4A">Oui, chaque semaine est automatiquement enregistrée dans le stockage local (localStorage) de votre navigateur.</p>
+      </details>
+    </article>
+
+  </div>
+</main>
+
+<footer class="site-footer">
+  <div class="container">
+    <div><strong>Colette-Calculator</strong></div>
+    <div class="footer-links">
+      <a href="index.html" data-t="navHome">Home (Outils 01–03)</a>
+      <a href="page2.html" data-t="navP2">Page 2 (Outils 04–06)</a>
+      <a href="pages.html#about" data-t="fAbout">About</a>
+      <a href="pages.html#contact" data-t="fContact">Contact</a>
+      <a href="pages.html#terms" data-t="fTerms">Terms</a>
+      <a href="pages.html#disclaimer" data-t="fDisclaimer">Disclaimer</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+(function () {
+  const LANG_KEY = "colette_calc_lang_v1";
+  const STORE_PREFIX = "colette_hebdo_v1_";
+  let lang = "fr";
+  let weekOffset = 0;
+  let diagView = "3d";
+  let diagFocus = "all";
+
+  const dict = {
+    fr: {
+      btn: "EN", navHome: "Home (Outils 01–03)", navP1: "← Page 1 (3 Outils)", navP2: "Page 2 (Outils 04–06)", navInfo: "About & Legal",
+      fAbout: "About", fContact: "Contact", fTerms: "Terms", fDisclaimer: "Disclaimer",
+      heroBadge: "Outils Avancés • Paie & Charpente",
+      pageTitle: "Colette-Calculator — Feuille Hebdo, Salaire & Toiture",
+      pageSub: "Suivez votre semaine complète du lundi au dimanche, estimez vos heures supplémentaires et tracez votre toiture en croupe avec schéma interactif.",
+      stat4: "📅 Sauvegarde auto par semaine", stat5: "💶 Majoration heures sup (+10% à +50%)", stat6: "📐 Schéma charpente 3D & Plan 2D",
+      jumpLabel: "Accès direct :", jump4: "Feuille Hebdo", jump5: "Heures & Salaire", jump6: "Toiture Croupe",
+      liveBadge: "Outil Actif", btnDemo: "Exemple rapide", btnReset: "Reset (0)", lblFeatures: "Fonctionnalités", lblUse: "Utilisation (Use)",
+      adLabel: "Publicité / Ad Space",
+      ad4Text: "Emplacement publicitaire entre l'outil 04 et l'outil 05 (728×90 / Responsive)",
+      ad5Text: "Emplacement publicitaire entre l'outil 05 et l'outil 06 (728×90 / Responsive)",
+      t4Name: "Feuille de Pointage Hebdomadaire",
+      t4Desc: "Saisissez vos heures du lundi au dimanche, ajoutez des coupures par jour, changez de semaine et imprimez ou copiez le total.",
+      btnPrevWeek: "← Préc.", btnCurrWeek: "Actuelle", btnNextWeek: "Suiv. →",
+      btnPrint: "Version imprimable", btnResetWeek: "Reset semaine (0)", btnCopy: "Copier", btnCopied: "Copié !",
+      confirmResetMsg: "Réinitialiser toutes les heures saisies pour cette semaine ?",
+      lblWeekTotal: "TOTAL HEBDOMADAIRE", weekWord: "Semaine",
+      activeDaysFmt: n => `${n} ${n > 1 ? "jours actifs" : "jour actif"}`,
+      days: ["Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi", "Dimanche"],
+      t4F1: "Grille complète du lundi au dimanche avec cases jour actif / repos.",
+      t4F2: "Ajout de plusieurs plages (+) par journée et navigation par semaine.",
+      t4F3: "Sauvegarde locale dans le navigateur, copie et vue imprimable.",
+      t4U1: "Conçu pour suivre les heures d'une semaine complète, préparer un relevé d'heures ou vérifier un total hebdomadaire en centièmes.",
+      t5Name: "Calculateur Heures de Travail & Salaire",
+      t5Desc: "Estimez votre rémunération à partir d'un taux horaire, d'heures normales et d'heures supplémentaires majorées.",
+      lblRate: "Taux horaire (€ / heure)", lblReg: "Heures normales (décimal 1/100e)",
+      lblOt: "Heures supplémentaires (décimal 1/100e)", lblOtPct: "Majoration heures sup (%)",
+      rTotalHours: "Total heures travaillées", rBasePay: "Montant heures normales",
+      rOtRate: "Taux horaire majoré", rOtPay: "Montant heures supplémentaires", rGrandTotal: "TOTAL ESTIMÉ",
+      t5F1: "Calcul séparé des heures normales et des heures supplémentaires.",
+      t5F2: "Boutons rapides de majoration (+10%, +25%, +50%) ou saisie libre.",
+      t5F3: "Affichage détaillé du taux majoré et du total estimé.",
+      t5U1: "Pratique pour estimer une paie, vérifier un décompte d'heures supplémentaires ou chiffrer une prestation horaire.",
+      t6Name: "Calculateur Charpente : Toiture en Croupe",
+      t6Desc: "Calculez le faîtage, les chevrons d'emprunt, l'arêtier, les pentes, les angles de coupe et la surface des 4 versants d'une toiture en croupe.",
+      lblEmpPan: "Emprunt long pan (m)", lblEmpCroupe: "Emprunt croupe (m)",
+      lblEgout: "Ligne d'égout (m)", lblHaut: "Hauteur H (m)",
+      btnDemoRoof: "Exemple (4×5×12, H=3)",
+      ridgeShortMsg: "Égout ≤ 2 × emprunt croupe : faîtage ramené à 0.00 m (toit en pavillon).",
+      rFaitage: "Longueur du faîtage", rChevPan: "Chevron (long pan)", rChevCroupe: "Chevron (croupe)",
+      rAretierPlan: "Proj. horiz. arêtier", rAretierReel: "Longueur réelle arêtier",
+      rPentePan: "Pente long pan", rPenteCroupe: "Pente croupe",
+      rCoupeAplomb: "Coupe d'aplomb", rCoupePied: "Coupe de pied", rSurface: "Surface (4 pans)",
+      diagTitle: "Schéma dynamique (Toiture en croupe)",
+      diagView3d: "Vue 3D", diagViewPlan: "Plan 2D",
+      diagFocusAll: "Tout", diagFocusHip: "Arêtier", diagFocusRafters: "Chevrons",
+      legFaitage: "Faîtage", legAretier: "Arêtier", legChevPan: "Chev. pan",
+      legChevCroupe: "Chev. croupe", legHauteur: "Hauteur H",
+      svgPlaceholder: "Saisissez des dimensions (ou cliquez sur Exemple) pour animer le schéma.",
+      svgFaitage: "Faîtage", svgEgout: "Égout", svgAretier: "Arêtier",
+      svgPlanHip: "Proj. arêtier", svgChevPan: "Chev. pan", svgChev
