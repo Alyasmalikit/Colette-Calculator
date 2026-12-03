@@ -4,39 +4,30 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colette-Calculator | About, Contact, Terms &amp; Disclaimer</title>
+<link rel="canonical" href="https://alyasmalikit.github.io/Colette-Calculator/pages.html">
 <style>
   :root {
-    --surface: #ffffff;
-    --ink: #0f172a;
-    --muted: #334155;
-    --border: #64748b;
-    --primary: #1a73e8;
-    --primary-hover: #1557b0;
-    --primary-dark: #103c8c;
-    --soft: #dbeafe;
-    --radius: 16px;
-    --emboss-card: 0 10px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --emboss-btn: 0 3px 0 #103c8c, 0 5px 10px rgba(26, 115, 232, 0.25);
+    --ink: #0f172a; --muted: #334155; --primary: #1a73e8; --primary-hover: #1557b0;
+    --primary-dark: #103c8c; --soft: #dbeafe; --radius: 16px;
+    --emboss-card: 0 12px 28px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --emboss-btn: 0 3px 0 #103c8c, 0 6px 12px rgba(26, 115, 232, 0.25);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(180deg, #dce5f2 0%, #e8eef6 100%);
-    color: var(--ink);
-    line-height: 1.65;
+    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: linear-gradient(180deg, #d7e3f4 0%, #edf2f8 45%, #e2e8f0 100%);
+    color: var(--ink); line-height: 1.65;
   }
-  .container { width: 100%; max-width: 1000px; margin: 0 auto; padding: 0 18px; }
+  .container { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 18px; }
   .site-header {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border-bottom: 2px solid #94a3b8;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
+    background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px);
+    border-bottom: 2px solid #94a3b8; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08);
     position: sticky; top: 0; z-index: 20;
   }
   .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
-  .brand { font-weight: 900; font-size: 1.24rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-  .brand-dot { width: 12px; height: 12px; border-radius: 50%; background: var(--primary); box-shadow: 0 0 0 3px #bfdbfe; display: inline-block; }
+  .brand { font-weight: 900; font-size: 1.26rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); box-shadow: 0 0 0 3px #bfdbfe; display: inline-block; }
   .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
   .nav-menu a {
@@ -45,20 +36,24 @@
     border: 1.5px solid #64748b; border-bottom: 3px solid #475569; color: var(--ink);
   }
   .nav-menu a:hover { color: var(--primary-dark); background: #eff6ff; border-color: var(--primary); }
-  .nav-menu a.active {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af; border-bottom: 3px solid #172554; color: #fff;
-  }
+  .nav-menu a.active { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; color: #fff; }
   .lang-btn {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #fff; border: 1px solid #0f172a; border-bottom: 3px solid #000;
+    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color: #fff;
+    border: 1px solid #0f172a; border-bottom: 3px solid #000;
     padding: 6px 13px; border-radius: 9px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
   }
   .lang-btn:hover { background: var(--primary); border-color: var(--primary-dark); }
-  .page-head { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border-bottom: 2px solid #cbd5e1; padding: 24px 0; margin-bottom: 22px; }
-  .page-head h1 { margin: 0 0 6px; font-size: 1.75rem; font-weight: 900; }
-  .page-head p { margin: 0; color: var(--muted); font-size: 0.96rem; }
-  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px; }
+  .hero-banner {
+    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
+    color: #fff; border-bottom: 3px solid #1e40af; padding: 26px 0 22px;
+  }
+  .hero-badge {
+    display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
+    padding: 3px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; margin-bottom: 8px;
+  }
+  .hero-banner h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3vw, 2rem); font-weight: 900; }
+  .hero-banner p { margin: 0; color: #dbeafe; font-size: 0.96rem; }
+  .tabs { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 20px; }
   .tab-btn {
     background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
     border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
@@ -89,7 +84,7 @@
   }
   .btn:hover { background: var(--primary-hover); }
   .msg-ok { margin-top: 14px; padding: 13px; border-radius: 9px; background: var(--soft); border: 2px solid #3b82f6; font-weight: 800; font-size: 0.9rem; color: var(--primary-dark); display: none; }
-  .site-footer { border-top: 2px solid #94a3b8; background: #ffffff; padding: 24px 0 32px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: 30px; }
+  .site-footer { border-top: 2px solid #94a3b8; background: #ffffff; padding: 26px 0 34px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: 28px; }
   .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .footer-links a { color: var(--ink); text-decoration: none; font-weight: 800; }
   .footer-links a:hover { color: var(--primary); }
@@ -111,8 +106,9 @@
   </div>
 </header>
 
-<section class="page-head">
+<section class="hero-banner">
   <div class="container">
+    <span class="hero-badge">Colette-Calculator</span>
     <h1 data-t="headTitle">Colette-Calculator — About, Contact, Terms &amp; Disclaimer</h1>
     <p data-t="headSub">Présentation complète des outils, formulaire de contact, conditions d'utilisation et avertissement légal.</p>
   </div>
@@ -235,40 +231,30 @@
   };
 
   function activateTab(sec) {
-    document.querySelectorAll(".tab-btn").forEach(b => {
-      b.classList.toggle("active", b.getAttribute("data-sec") === sec);
-    });
+    document.querySelectorAll(".tab-btn").forEach(b => b.classList.toggle("active", b.getAttribute("data-sec") === sec));
   }
-
   function applyLang() {
     document.documentElement.lang = lang; const d = dict[lang];
     document.getElementById("langBtn").textContent = d.btn;
     document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (d[k]) el.textContent = d[k]; });
   }
-
   window.toggleLang = function () { lang = lang === "fr" ? "en" : "fr"; try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} applyLang(); };
 
   document.addEventListener("DOMContentLoaded", function () {
     try { const s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "fr") lang = s; } catch (e) {}
     applyLang();
-
     const hashSec = window.location.hash.replace("#", "");
     if (["about", "contact", "terms", "disclaimer"].includes(hashSec)) activateTab(hashSec);
-
     window.addEventListener("hashchange", () => {
       const h = window.location.hash.replace("#", "");
       if (["about", "contact", "terms", "disclaimer"].includes(h)) activateTab(h);
     });
-
-    document.querySelectorAll(".tab-btn").forEach(btn => {
-      btn.addEventListener("click", () => {
-        const sec = btn.getAttribute("data-sec");
-        activateTab(sec);
-        const target = document.getElementById(sec);
-        if (target) target.scrollIntoView({ behavior: "smooth" });
-      });
-    });
-
+    document.querySelectorAll(".tab-btn").forEach(btn => btn.addEventListener("click", () => {
+      const sec = btn.getAttribute("data-sec");
+      activateTab(sec);
+      const target = document.getElementById(sec);
+      if (target) target.scrollIntoView({ behavior: "smooth" });
+    }));
     document.getElementById("contactForm").addEventListener("submit", function (e) {
       e.preventDefault();
       const name = document.getElementById("cName").value.trim();
