@@ -5,11 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colette-Calculator | About, Contact, Terms &amp; Disclaimer</title>
 <meta name="description" content="About Colette-Calculator, contact details, terms of use, and disclaimer.">
-<link rel="canonical" href="https://alyasmalikit.github.io/Colette-Calculator/pages.html">
 <style>
   :root {
     --ink: #0f172a; --muted: #334155; --primary: #1a73e8; --primary-hover: #1557b0;
-    --primary-dark: #103c8c; --soft: #dbeafe; --radius: 16px;
+    --primary-dark: #103c8c; --radius: 16px;
     --emboss-card: 0 12px 28px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
     --emboss-btn: 0 3px 0 #103c8c, 0 6px 12px rgba(26, 115, 232, 0.25);
     --emboss-sec: 0 3px 0 #64748b, 0 4px 8px rgba(15, 23, 42, 0.08);
@@ -36,48 +35,39 @@
     border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
     text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 9px; white-space: nowrap;
   }
-  .nav-menu a:hover { color: var(--primary-dark); background: #eff6ff; border-color: var(--primary); }
   .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
 
-  .hero-banner {
-    background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
-    color: #fff; border-bottom: 3px solid #1e40af; padding: 24px 0 20px;
+  .switcher-strip {
+    background: #ffffff;
+    border-bottom: 2px solid #94a3b8;
+    padding: 12px 0;
+    box-shadow: 0 3px 10px rgba(15, 23, 42, 0.05);
   }
-  .hero-badge {
-    display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3);
-    padding: 3px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 8px;
-  }
-  .hero-banner h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; }
-  .hero-banner p { margin: 0; color: #dbeafe; font-size: 0.95rem; max-width: 820px; }
-
-  .switcher-bar {
-    background: #f8fafc; border-bottom: 2px solid #cbd5e1; padding: 12px 0;
-  }
-  .switcher-inner {
-    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
-  }
-  .switcher-label {
-    font-size: 0.8rem; font-weight: 900; color: var(--ink); text-transform: uppercase; margin-right: 4px;
-  }
-  .switch-btn {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 8px 16px; border-radius: 10px;
+  .switcher-row { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+  .switcher-title { font-size: 0.82rem; font-weight: 900; color: var(--ink); text-transform: uppercase; }
+  .page-switch-btn {
+    padding: 8px 16px;
+    border-radius: 10px;
     background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    color: var(--ink); font-size: 0.86rem; font-weight: 800; cursor: pointer;
+    border: 1.5px solid #64748b;
+    border-bottom: 3px solid #475569;
+    color: var(--ink);
+    font-size: 0.86rem;
+    font-weight: 800;
+    cursor: pointer;
     box-shadow: var(--emboss-sec);
   }
-  .switch-btn:hover {
-    background: #eff6ff; border-color: var(--primary); color: var(--primary-dark);
-  }
-  .switch-btn.active {
+  .page-switch-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
+  .page-switch-btn.active {
     background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af; border-bottom: 3px solid #172554; color: #fff;
+    border-color: #1e40af;
+    border-bottom: 3px solid #172554;
+    color: #fff;
     box-shadow: var(--emboss-btn);
   }
 
   main.container { flex: 1; }
-  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 26px 0 34px; }
+  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 24px 0 34px; }
   .info-card {
     display: none;
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -86,8 +76,8 @@
   }
   .info-card.is-visible { display: block; }
   .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
-  .card-head h2 { margin: 0; font-size: 1.24rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-  .step-tag { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font-size: 0.8rem; font-weight: 900; padding: 4px 11px; border-radius: 8px; box-shadow: 0 2px 0 #1e3a8a; }
+  .card-head h1, .card-head h2 { margin: 0; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .step-tag { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font-size: 0.8rem; font-weight: 900; padding: 4px 11px; border-radius: 8px; }
   .info-card p, .info-card li { color: var(--muted); font-size: 0.95rem; }
   .info-card ul { padding-left: 20px; margin: 10px 0; }
   .info-card li { margin-bottom: 6px; }
@@ -99,7 +89,6 @@
     width: 100%; padding: 9px 12px; border: 2px solid #64748b; border-radius: 9px;
     font-size: 0.94rem; font-weight: 600; font-family: inherit; background: #fff; color: var(--ink);
   }
-  .field input:focus, .field textarea:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22); }
   .btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #1e40af; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: var(--emboss-btn); }
   .btn:hover { background: var(--primary-hover); }
   .btn-sec { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: var(--ink); border: 1.5px solid #64748b; padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; box-shadow: var(--emboss-sec); }
@@ -124,31 +113,23 @@
   </div>
 </header>
 
-<section class="hero-banner">
-  <div class="container">
-    <span class="hero-badge">Information &amp; Legal</span>
-    <h1>Colette-Calculator — About, Contact, Terms &amp; Disclaimer</h1>
-    <p>Use the switcher buttons below or the links in the footer to switch between About, Contact, Terms, and Disclaimer.</p>
-  </div>
-</section>
-
-<div class="switcher-bar" role="region" aria-label="Page section switcher">
-  <div class="container switcher-inner">
-    <span class="switcher-label">Switch Section:</span>
-    <button type="button" id="btnSwitchAbout" class="switch-btn active" data-sec="about">About</button>
-    <button type="button" id="btnSwitchContact" class="switch-btn" data-sec="contact">Contact</button>
-    <button type="button" id="btnSwitchTerms" class="switch-btn" data-sec="terms">Terms</button>
-    <button type="button" id="btnSwitchDisclaimer" class="switch-btn" data-sec="disclaimer">Disclaimer</button>
-    <button type="button" id="btnSwitchAll" class="switch-btn" data-sec="all">Show All</button>
+<div class="switcher-strip" id="switcherBar">
+  <div class="container switcher-row">
+    <span class="switcher-title">Switch Page:</span>
+    <button type="button" class="page-switch-btn active" data-target="about">About</button>
+    <button type="button" class="page-switch-btn" data-target="contact">Contact</button>
+    <button type="button" class="page-switch-btn" data-target="terms">Terms</button>
+    <button type="button" class="page-switch-btn" data-target="disclaimer">Disclaimer</button>
+    <button type="button" class="page-switch-btn" data-target="all">All Sections</button>
   </div>
 </div>
 
 <main class="container">
   <div class="page-flow">
 
-    <section class="info-card is-visible" id="about" aria-labelledby="hAbout">
+    <section class="info-card is-visible" id="about">
       <div class="card-head">
-        <h2 id="hAbout"><span class="step-tag">01</span> About Colette-Calculator</h2>
+        <h1><span class="step-tag">01</span> About Colette-Calculator</h1>
       </div>
       <p>Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.</p>
       <ul>
@@ -158,9 +139,9 @@
       </ul>
     </section>
 
-    <section class="info-card" id="contact" aria-labelledby="hContact">
+    <section class="info-card" id="contact">
       <div class="card-head">
-        <h2 id="hContact"><span class="step-tag">02</span> Contact</h2>
+        <h2><span class="step-tag">02</span> Contact</h2>
       </div>
       <p>Have a question, bug report, or feature idea? Fill out the fields below and copy your message.</p>
       <div class="contact-grid">
@@ -188,9 +169,9 @@
       </div>
     </section>
 
-    <section class="info-card" id="terms" aria-labelledby="hTerms">
+    <section class="info-card" id="terms">
       <div class="card-head">
-        <h2 id="hTerms"><span class="step-tag">03</span> Terms of Use</h2>
+        <h2><span class="step-tag">03</span> Terms of Use</h2>
       </div>
       <p>By using Colette-Calculator, you agree to the following terms:</p>
       <ul>
@@ -200,9 +181,9 @@
       </ul>
     </section>
 
-    <section class="info-card" id="disclaimer" aria-labelledby="hDisclaimer">
+    <section class="info-card" id="disclaimer">
       <div class="card-head">
-        <h2 id="hDisclaimer"><span class="step-tag">04</span> Disclaimer</h2>
+        <h2><span class="step-tag">04</span> Disclaimer</h2>
       </div>
       <p>All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
       <ul>
@@ -220,69 +201,67 @@
     <div class="footer-links">
       <a href="index.html">Home (Tools 01–03)</a>
       <a href="page2.html">Page 2 (Tools 04–06)</a>
-      <a href="pages.html#about" data-sec="about">About</a>
-      <a href="pages.html#contact" data-sec="contact">Contact</a>
-      <a href="pages.html#terms" data-sec="terms">Terms</a>
-      <a href="pages.html#disclaimer" data-sec="disclaimer">Disclaimer</a>
+      <a href="pages.html#about" data-target="about">About</a>
+      <a href="pages.html#contact" data-target="contact">Contact</a>
+      <a href="pages.html#terms" data-target="terms">Terms</a>
+      <a href="pages.html#disclaimer" data-target="disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  var validSections = ["about", "contact", "terms", "disclaimer"];
+  var sections = ["about", "contact", "terms", "disclaimer"];
 
-  function setActiveSection(secId) {
-    var target = (secId === "all" || validSections.indexOf(secId) !== -1) ? secId : "about";
+  function switchView(target) {
+    var chosen = (target === "all" || sections.indexOf(target) !== -1) ? target : "about";
 
-    validSections.forEach(function (id) {
-      var card = document.getElementById(id);
-      if (card) {
-        if (target === "all" || id === target) {
-          card.classList.add("is-visible");
+    sections.forEach(function (id) {
+      var el = document.getElementById(id);
+      if (el) {
+        if (chosen === "all" || id === chosen) {
+          el.classList.add("is-visible");
         } else {
-          card.classList.remove("is-visible");
+          el.classList.remove("is-visible");
         }
       }
     });
 
-    document.querySelectorAll(".switch-btn[data-sec]").forEach(function (btn) {
-      btn.classList.toggle("active", btn.getAttribute("data-sec") === target);
+    document.querySelectorAll(".page-switch-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-target") === chosen);
     });
 
-    document.querySelectorAll(".footer-links a[data-sec]").forEach(function (link) {
-      link.classList.toggle("active-link", link.getAttribute("data-sec") === target);
+    document.querySelectorAll(".footer-links a[data-target]").forEach(function (a) {
+      a.classList.toggle("active-link", a.getAttribute("data-target") === chosen);
     });
   }
 
-  function readHashSection() {
-    var raw = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-    return raw || "about";
+  function getHashTarget() {
+    return (window.location.hash || "").replace(/^#/, "").toLowerCase() || "about";
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    setActiveSection(readHashSection());
+    switchView(getHashTarget());
 
     window.addEventListener("hashchange", function () {
-      setActiveSection(readHashSection());
+      switchView(getHashTarget());
     });
 
-    document.querySelectorAll(".switch-btn[data-sec]").forEach(function (btn) {
+    document.querySelectorAll(".page-switch-btn").forEach(function (btn) {
       btn.addEventListener("click", function () {
-        var sec = this.getAttribute("data-sec");
-        window.location.hash = sec;
-        setActiveSection(sec);
+        var t = this.getAttribute("data-target");
+        window.location.hash = t;
+        switchView(t);
       });
     });
 
-    document.querySelectorAll(".footer-links a[data-sec]").forEach(function (link) {
-      link.addEventListener("click", function (e) {
-        var sec = this.getAttribute("data-sec");
-        var onPages = /pages\.html$/i.test(window.location.pathname) || window.location.pathname.endsWith("/pages.html");
-        if (onPages) {
+    document.querySelectorAll(".footer-links a[data-target]").forEach(function (a) {
+      a.addEventListener("click", function (e) {
+        var t = this.getAttribute("data-target");
+        if (window.location.pathname.toLowerCase().indexOf("pages.html") !== -1) {
           e.preventDefault();
-          window.location.hash = sec;
-          setActiveSection(sec);
+          window.location.hash = t;
+          switchView(t);
           window.scrollTo({ top: 0, behavior: "smooth" });
         }
       });
