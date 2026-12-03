@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="fr">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colette-Calculator | About, Contact, Terms &amp; Disclaimer</title>
-<meta name="description" content="Informations légales, à propos, contact, conditions d'utilisation et avertissement de Colette-Calculator.">
+<meta name="description" content="About Colette-Calculator, contact details, terms of use, and disclaimer.">
 <link rel="canonical" href="https://alyasmalikit.github.io/Colette-Calculator/pages.html">
 <style>
   :root {
@@ -29,7 +29,6 @@
   .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
   .brand { font-weight: 900; font-size: 1.26rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
   .brand-dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); box-shadow: 0 0 0 3px #bfdbfe; display: inline-block; }
-  .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; }
   .nav-menu a {
     display: inline-flex; align-items: center; justify-content: center;
@@ -39,12 +38,7 @@
   }
   .nav-menu a:hover { color: var(--primary-dark); background: #eff6ff; border-color: var(--primary); }
   .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
-  .lang-btn {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color: #fff;
-    border: 1px solid #0f172a; border-bottom: 3px solid #000;
-    padding: 6px 13px; border-radius: 9px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
-  }
-  .lang-btn:hover { background: var(--primary); border-color: var(--primary-dark); }
+
   .hero-banner {
     background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%);
     color: #fff; border-bottom: 3px solid #1e40af; padding: 24px 0 20px;
@@ -59,14 +53,14 @@
   .jump-strip { background: #f8fafc; border-bottom: 2px solid #cbd5e1; padding: 12px 0; }
   .jump-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
   .jump-label { font-size: 0.78rem; font-weight: 900; color: var(--ink); text-transform: uppercase; margin-right: 4px; }
-  .tab-pill {
+  .tab-btn {
     display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
     background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
     border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    color: var(--ink); text-decoration: none; font-size: 0.84rem; font-weight: 800; cursor: pointer;
+    color: var(--ink); font-size: 0.84rem; font-weight: 800; cursor: pointer;
   }
-  .tab-pill:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
-  .tab-pill.active {
+  .tab-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
+  .tab-btn.active {
     background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
     border-color: #1e40af; border-bottom: 3px solid #172554; color: #fff;
   }
@@ -111,33 +105,30 @@
 <header class="site-header">
   <div class="container nav-bar">
     <a href="index.html" class="brand"><span class="brand-dot"></span>Colette-Calculator</a>
-    <div class="nav-right">
-      <nav class="nav-menu">
-        <a href="index.html" data-t="navHome">Home (Outils 01–03)</a>
-        <a href="page2.html" data-t="navP2">Page 2 (Outils 04–06)</a>
-        <a href="pages.html" class="active" data-t="navInfo">About &amp; Legal</a>
-      </nav>
-      <button type="button" id="langBtn" class="lang-btn" onclick="toggleLang()">EN</button>
-    </div>
+    <nav class="nav-menu">
+      <a href="index.html">Home (Tools 01–03)</a>
+      <a href="page2.html">Page 2 (Tools 04–06)</a>
+      <a href="pages.html" class="active">About &amp; Legal</a>
+    </nav>
   </div>
 </header>
 
 <section class="hero-banner">
   <div class="container">
-    <span class="hero-badge" data-t="heroBadge">Informations &amp; Mentions Légales</span>
-    <h1 data-t="pageTitle">Colette-Calculator — À propos, Contact, Conditions &amp; Avertissement</h1>
-    <p data-t="pageSub">Sélectionnez un onglet ci-dessous ou cliquez sur les liens du pied de page pour afficher chaque rubrique.</p>
+    <span class="hero-badge">Information &amp; Legal</span>
+    <h1>Colette-Calculator — About, Contact, Terms &amp; Disclaimer</h1>
+    <p>Switch between About, Contact, Terms, and Disclaimer using the buttons above or the links in the footer.</p>
   </div>
 </section>
 
 <div class="jump-strip">
   <div class="container jump-inner">
-    <span class="jump-label" data-t="jumpLabel">Rubrique :</span>
-    <button type="button" class="tab-pill active" data-sec="about" data-t="fAbout">About</button>
-    <button type="button" class="tab-pill" data-sec="contact" data-t="fContact">Contact</button>
-    <button type="button" class="tab-pill" data-sec="terms" data-t="fTerms">Terms</button>
-    <button type="button" class="tab-pill" data-sec="disclaimer" data-t="fDisclaimer">Disclaimer</button>
-    <button type="button" class="tab-pill" data-sec="all" data-t="fAll">Tout afficher</button>
+    <span class="jump-label">Section:</span>
+    <button type="button" class="tab-btn active" data-sec="about">About</button>
+    <button type="button" class="tab-btn" data-sec="contact">Contact</button>
+    <button type="button" class="tab-btn" data-sec="terms">Terms</button>
+    <button type="button" class="tab-btn" data-sec="disclaimer">Disclaimer</button>
+    <button type="button" class="tab-btn" data-sec="all">Show All</button>
   </div>
 </div>
 
@@ -146,40 +137,40 @@
 
     <section class="info-card is-visible" id="about" aria-labelledby="hAbout">
       <div class="card-head">
-        <h2 id="hAbout"><span class="step-tag">01</span> <span data-t="aboutTitle">À propos (About)</span></h2>
+        <h2 id="hAbout"><span class="step-tag">01</span> About Colette-Calculator</h2>
       </div>
-      <p data-t="aboutP1">Colette-Calculator est une suite gratuite d'outils de calcul en ligne conçue pour les salariés, indépendants, gestionnaires de paie, artisans et charpentiers.</p>
+      <p>Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.</p>
       <ul>
-        <li data-t="aboutL1">Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes (1/100e).</li>
-        <li data-t="aboutL2">Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur géométrique de toiture en croupe avec schéma SVG dynamique.</li>
-        <li data-t="aboutL3">Confidentialité totale : tous les calculs s'exécutent directement dans votre navigateur sans envoi de vos données personnelles vers un serveur externe.</li>
+        <li><strong>Page 1 (Tools 01–03):</strong> Time slot adder, break subtractor, and hours-minutes &harr; hundredths (1/100e) converter.</li>
+        <li><strong>Page 2 (Tools 04–06):</strong> Weekly timesheet with local save, overtime pay estimator, and hip roof framing calculator with live SVG diagram.</li>
+        <li><strong>Privacy:</strong> All calculations run directly in your browser without sending your inputs to an external server.</li>
       </ul>
     </section>
 
     <section class="info-card" id="contact" aria-labelledby="hContact">
       <div class="card-head">
-        <h2 id="hContact"><span class="step-tag">02</span> <span data-t="contactTitle">Contact</span></h2>
+        <h2 id="hContact"><span class="step-tag">02</span> Contact</h2>
       </div>
-      <p data-t="contactP1">Une suggestion d'amélioration, un retour sur un calcul ou une question technique ? Utilisez le formulaire ci-dessous pour préparer ou copier votre message.</p>
+      <p>Have a question, bug report, or feature idea? Fill out the fields below and copy your message.</p>
       <div class="contact-grid">
         <div>
           <div class="field">
-            <label for="cName" data-t="lblName">Votre nom</label>
-            <input type="text" id="cName" placeholder="Ex. Jean Dupont">
+            <label for="cName">Your Name</label>
+            <input type="text" id="cName" placeholder="e.g. Alex Martin">
           </div>
           <div class="field">
-            <label for="cSubject" data-t="lblSubject">Sujet</label>
-            <input type="text" id="cSubject" placeholder="Ex. Suggestion Colette-Calculator">
+            <label for="cSubject">Subject</label>
+            <input type="text" id="cSubject" placeholder="e.g. Colette-Calculator Feedback">
           </div>
         </div>
         <div>
           <div class="field">
-            <label for="cMsg" data-t="lblMsg">Message</label>
-            <textarea id="cMsg" rows="4" placeholder="Décrivez votre demande..."></textarea>
+            <label for="cMsg">Message</label>
+            <textarea id="cMsg" rows="4" placeholder="Write your message here..."></textarea>
           </div>
           <div style="display:flex;gap:10px;flex-wrap:wrap;">
-            <button type="button" class="btn" id="copyMsgBtn" data-t="btnCopyMsg">Copier le message</button>
-            <a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/Alyasmalikit/Colette-Calculator" target="_blank" rel="noopener">GitHub Repo</a>
+            <button type="button" class="btn" id="copyMsgBtn">Copy Message</button>
+            <a class="btn-sec" style="text-decoration:none;display:inline-flex;align-items:center;" href="https://github.com/Alyasmalikit/Colette-Calculator" target="_blank" rel="noopener">GitHub Repository</a>
           </div>
           <div id="contactStatus" class="status-msg" role="status"></div>
         </div>
@@ -188,24 +179,24 @@
 
     <section class="info-card" id="terms" aria-labelledby="hTerms">
       <div class="card-head">
-        <h2 id="hTerms"><span class="step-tag">03</span> <span data-t="termsTitle">Conditions d'utilisation (Terms)</span></h2>
+        <h2 id="hTerms"><span class="step-tag">03</span> Terms of Use</h2>
       </div>
-      <p data-t="termsP1">En accédant à Colette-Calculator et en utilisant ses outils en ligne, vous acceptez les conditions suivantes :</p>
+      <p>By using Colette-Calculator, you agree to the following terms:</p>
       <ul>
-        <li data-t="termsL1">Accès libre : les calculateurs sont mis à disposition gratuitement pour un usage personnel ou professionnel.</li>
-        <li data-t="termsL2">Stockage local : la sauvegarde hebdomadaire utilise le stockage local (localStorage) de votre navigateur ; le vidage du cache efface ces données locales.</li>
-        <li data-t="termsL3">Disponibilité : nous nous efforçons de maintenir les outils à jour, sans garantie d'absence d'interruption technique.</li>
+        <li><strong>Free Access:</strong> Calculators are provided free of charge for personal and work reference.</li>
+        <li><strong>Browser Storage:</strong> Weekly timesheet entries are saved locally in your browser's <code>localStorage</code> and can be cleared by resetting or clearing site data.</li>
+        <li><strong>Availability:</strong> Tools are maintained on a best-effort basis without uptime guarantees.</li>
       </ul>
     </section>
 
     <section class="info-card" id="disclaimer" aria-labelledby="hDisclaimer">
       <div class="card-head">
-        <h2 id="hDisclaimer"><span class="step-tag">04</span> <span data-t="discTitle">Avertissement (Disclaimer)</span></h2>
+        <h2 id="hDisclaimer"><span class="step-tag">04</span> Disclaimer</h2>
       </div>
-      <p data-t="discP1">Les résultats fournis par Colette-Calculator sont donnés à titre indicatif et d'aide au calcul :</p>
+      <p>All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
       <ul>
-        <li data-t="discL1">Paie et droit du travail : les estimations d'heures supplémentaires et de salaire ne remplacent pas un bulletin de paie officiel ni les règles spécifiques de votre convention collective.</li>
-        <li data-t="discL2">Charpente et construction : les cotes de toiture en croupe (faîtage, chevrons, arêtiers, angles et surfaces) sont théoriques et doivent toujours être vérifiées sur chantier par un professionnel qualifié avant toute découpe ou mise en œuvre.</li>
+        <li><strong>Hours &amp; Pay:</strong> Overtime and pay estimates do not replace official payroll records, tax rules, or employment contracts.</li>
+        <li><strong>Roof Framing:</strong> Hip roof lengths, pitches, cut angles, and surface areas are theoretical values and should always be verified on site before cutting or building.</li>
       </ul>
     </section>
 
@@ -216,144 +207,92 @@
   <div class="container">
     <div><strong>Colette-Calculator</strong></div>
     <div class="footer-links">
-      <a href="index.html" data-t="navHome">Home (Outils 01–03)</a>
-      <a href="page2.html" data-t="navP2">Page 2 (Outils 04–06)</a>
-      <a href="#about" data-sec="about" data-t="fAbout">About</a>
-      <a href="#contact" data-sec="contact" data-t="fContact">Contact</a>
-      <a href="#terms" data-sec="terms" data-t="fTerms">Terms</a>
-      <a href="#disclaimer" data-sec="disclaimer" data-t="fDisclaimer">Disclaimer</a>
+      <a href="index.html">Home (Tools 01–03)</a>
+      <a href="page2.html">Page 2 (Tools 04–06)</a>
+      <a href="pages.html#about" data-sec="about">About</a>
+      <a href="pages.html#contact" data-sec="contact">Contact</a>
+      <a href="pages.html#terms" data-sec="terms">Terms</a>
+      <a href="pages.html#disclaimer" data-sec="disclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
 
 <script>
 (function () {
-  const LANG_KEY = "colette_calc_lang_v1";
-  let lang = "fr";
+  var validSections = ["about", "contact", "terms", "disclaimer"];
 
-  const dict = {
-    fr: {
-      btn: "EN", navHome: "Home (Outils 01–03)", navP2: "Page 2 (Outils 04–06)", navInfo: "About & Legal",
-      fAbout: "About", fContact: "Contact", fTerms: "Terms", fDisclaimer: "Disclaimer", fAll: "Tout afficher",
-      heroBadge: "Informations & Mentions Légales",
-      pageTitle: "Colette-Calculator — À propos, Contact, Conditions & Avertissement",
-      pageSub: "Sélectionnez un onglet ci-dessous ou cliquez sur les liens du pied de page pour afficher chaque rubrique.",
-      jumpLabel: "Rubrique :",
-      aboutTitle: "À propos (About)",
-      aboutP1: "Colette-Calculator est une suite gratuite d'outils de calcul en ligne conçue pour les salariés, indépendants, gestionnaires de paie, artisans et charpentiers.",
-      aboutL1: "Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes (1/100e).",
-      aboutL2: "Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur géométrique de toiture en croupe avec schéma SVG dynamique.",
-      aboutL3: "Confidentialité totale : tous les calculs s'exécutent directement dans votre navigateur sans envoi de vos données personnelles vers un serveur externe.",
-      contactTitle: "Contact",
-      contactP1: "Une suggestion d'amélioration, un retour sur un calcul ou une question technique ? Utilisez le formulaire ci-dessous pour préparer ou copier votre message.",
-      lblName: "Votre nom", lblSubject: "Sujet", lblMsg: "Message",
-      btnCopyMsg: "Copier le message", copiedMsg: "Message copié dans le presse-papiers !",
-      termsTitle: "Conditions d'utilisation (Terms)",
-      termsP1: "En accédant à Colette-Calculator et en utilisant ses outils en ligne, vous acceptez les conditions suivantes :",
-      termsL1: "Accès libre : les calculateurs sont mis à disposition gratuitement pour un usage personnel ou professionnel.",
-      termsL2: "Stockage local : la sauvegarde hebdomadaire utilise le stockage local (localStorage) de votre navigateur ; le vidage du cache efface ces données locales.",
-      termsL3: "Disponibilité : nous nous efforçons de maintenir les outils à jour, sans garantie d'absence d'interruption technique.",
-      discTitle: "Avertissement (Disclaimer)",
-      discP1: "Les résultats fournis par Colette-Calculator sont donnés à titre indicatif et d'aide au calcul :",
-      discL1: "Paie et droit du travail : les estimations d'heures supplémentaires et de salaire ne remplacent pas un bulletin de paie officiel ni les règles spécifiques de votre convention collective.",
-      discL2: "Charpente et construction : les cotes de toiture en croupe (faîtage, chevrons, arêtiers, angles et surfaces) sont théoriques et doivent toujours être vérifiées sur chantier par un professionnel qualifié avant toute découpe ou mise en œuvre."
-    },
-    en: {
-      btn: "FR", navHome: "Home (Tools 01–03)", navP2: "Page 2 (Tools 04–06)", navInfo: "About & Legal",
-      fAbout: "About", fContact: "Contact", fTerms: "Terms", fDisclaimer: "Disclaimer", fAll: "Show All",
-      heroBadge: "Information & Legal Notices",
-      pageTitle: "Colette-Calculator — About, Contact, Terms & Disclaimer",
-      pageSub: "Select a tab below or click any footer link to switch between sections.",
-      jumpLabel: "Section:",
-      aboutTitle: "About Colette-Calculator",
-      aboutP1: "Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll managers, builders, and roof framers.",
-      aboutL1: "Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes ↔ hundredths (1/100e) converter.",
-      aboutL2: "Page 2 (Tools 04–06): Weekly timesheet with local auto-save, overtime pay estimator, and hip roof framing calculator with a live dynamic SVG diagram.",
-      aboutL3: "Complete privacy: all calculations run locally inside your browser without sending your personal inputs to any external server.",
-      contactTitle: "Contact",
-      contactP1: "Have a feature suggestion, calculation feedback, or technical question? Use the form below to prepare and copy your message.",
-      lblName: "Your name", lblSubject: "Subject", lblMsg: "Message",
-      btnCopyMsg: "Copy message", copiedMsg: "Message copied to clipboard!",
-      termsTitle: "Terms of Use",
-      termsP1: "By accessing Colette-Calculator and using its online tools, you agree to the following terms:",
-      termsL1: "Free access: all calculators are provided free of charge for personal and professional use.",
-      termsL2: "Local storage: weekly timesheet persistence uses your browser's localStorage; clearing browser site data removes locally saved entries.",
-      termsL3: "Availability: while we strive to keep all tools accurate and online, uninterrupted availability is not guaranteed.",
-      discTitle: "Disclaimer",
-      discP1: "Results generated by Colette-Calculator are provided for informational and estimation purposes only:",
-      discL1: "Payroll & labor rules: overtime and pay estimates do not replace official payslips or your local collective bargaining agreement rules.",
-      discL2: "Framing & construction: hip roof dimensions (ridge, rafters, hip rafters, cut angles, and areas) are theoretical values and must always be verified on site by a qualified professional before cutting or building."
-    }
-  };
+  function setActiveSection(secId) {
+    var target = (secId === "all" || validSections.indexOf(secId) !== -1) ? secId : "about";
 
-  function showSection(secId) {
-    const valid = ["about", "contact", "terms", "disclaimer"];
-    const target = (secId === "all" || valid.includes(secId)) ? secId : "about";
-    valid.forEach(id => {
-      const card = document.getElementById(id);
-      if (card) card.classList.toggle("is-visible", target === "all" || id === target);
+    validSections.forEach(function (id) {
+      var card = document.getElementById(id);
+      if (card) {
+        if (target === "all" || id === target) {
+          card.classList.add("is-visible");
+        } else {
+          card.classList.remove("is-visible");
+        }
+      }
     });
-    document.querySelectorAll("[data-sec]").forEach(el => {
-      const match = el.getAttribute("data-sec") === target;
-      el.classList.toggle("active", match);
-      el.classList.toggle("active-link", match);
+
+    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+      btn.classList.toggle("active", btn.getAttribute("data-sec") === target);
+    });
+
+    document.querySelectorAll(".footer-links a[data-sec]").forEach(function (link) {
+      link.classList.toggle("active-link", link.getAttribute("data-sec") === target);
     });
   }
 
-  function applyLang() {
-    document.documentElement.lang = lang;
-    const d = dict[lang];
-    document.getElementById("langBtn").textContent = d.btn;
-    document.querySelectorAll("[data-t]").forEach(el => {
-      const k = el.getAttribute("data-t");
-      if (d[k]) el.textContent = d[k];
-    });
+  function readHashSection() {
+    var raw = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    return raw || "about";
   }
-
-  window.toggleLang = function () {
-    lang = lang === "fr" ? "en" : "fr";
-    try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
-    applyLang();
-  };
 
   document.addEventListener("DOMContentLoaded", function () {
-    try {
-      const saved = localStorage.getItem(LANG_KEY);
-      if (saved === "en" || saved === "fr") lang = saved;
-    } catch (e) {}
-    applyLang();
-
-    const initialHash = (window.location.hash || "").replace("#", "").toLowerCase();
-    showSection(initialHash || "about");
+    setActiveSection(readHashSection());
 
     window.addEventListener("hashchange", function () {
-      const h = (window.location.hash || "").replace("#", "").toLowerCase();
-      showSection(h || "about");
+      setActiveSection(readHashSection());
     });
 
-    document.querySelectorAll("[data-sec]").forEach(el => {
-      el.addEventListener("click", function (e) {
-        e.preventDefault();
-        const sec = this.getAttribute("data-sec");
-        history.replaceState(null, "", "#" + sec);
-        showSection(sec);
-        window.scrollTo({ top: 0, behavior: "smooth" });
+    document.querySelectorAll(".tab-btn[data-sec]").forEach(function (btn) {
+      btn.addEventListener("click", function () {
+        var sec = this.getAttribute("data-sec");
+        window.location.hash = sec;
+        setActiveSection(sec);
       });
     });
 
-    document.getElementById("copyMsgBtn").addEventListener("click", function () {
-      const name = document.getElementById("cName").value.trim();
-      const subj = document.getElementById("cSubject").value.trim();
-      const msg = document.getElementById("cMsg").value.trim();
-      const full = `Name: ${name || "-"}\nSubject: ${subj || "-"}\n\n${msg}`;
-      if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(full).catch(() => {});
-      }
-      const st = document.getElementById("contactStatus");
-      st.textContent = dict[lang].copiedMsg;
-      st.style.display = "block";
-      setTimeout(() => { st.style.display = "none"; }, 2500);
+    document.querySelectorAll(".footer-links a[data-sec]").forEach(function (link) {
+      link.addEventListener("click", function (e) {
+        var sec = this.getAttribute("data-sec");
+        var onPages = /pages\.html$/i.test(window.location.pathname) || window.location.pathname.endsWith("/pages.html");
+        if (onPages) {
+          e.preventDefault();
+          window.location.hash = sec;
+          setActiveSection(sec);
+          window.scrollTo({ top: 0, behavior: "smooth" });
+        }
+      });
     });
+
+    var copyBtn = document.getElementById("copyMsgBtn");
+    if (copyBtn) {
+      copyBtn.addEventListener("click", function () {
+        var name = document.getElementById("cName").value.trim();
+        var subj = document.getElementById("cSubject").value.trim();
+        var msg = document.getElementById("cMsg").value.trim();
+        var text = "Name: " + (name || "-") + "\nSubject: " + (subj || "-") + "\n\n" + msg;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(text).catch(function () {});
+        }
+        var status = document.getElementById("contactStatus");
+        status.textContent = "Message copied to clipboard.";
+        status.style.display = "block";
+        setTimeout(function () { status.style.display = "none"; }, 2500);
+      });
+    }
   });
 })();
 </script>
