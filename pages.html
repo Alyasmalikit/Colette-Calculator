@@ -50,19 +50,30 @@
   .hero-banner h1 { margin: 0 0 6px; font-size: clamp(1.45rem, 3vw, 2rem); font-weight: 900; }
   .hero-banner p { margin: 0; color: #dbeafe; font-size: 0.95rem; max-width: 820px; }
 
-  .jump-strip { background: #f8fafc; border-bottom: 2px solid #cbd5e1; padding: 12px 0; }
-  .jump-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .jump-label { font-size: 0.78rem; font-weight: 900; color: var(--ink); text-transform: uppercase; margin-right: 4px; }
-  .tab-btn {
-    display: inline-flex; align-items: center; gap: 6px; padding: 7px 16px; border-radius: 999px;
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    color: var(--ink); font-size: 0.84rem; font-weight: 800; cursor: pointer;
+  .switcher-bar {
+    background: #f8fafc; border-bottom: 2px solid #cbd5e1; padding: 12px 0;
   }
-  .tab-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
-  .tab-btn.active {
+  .switcher-inner {
+    display: flex; flex-wrap: wrap; align-items: center; gap: 10px;
+  }
+  .switcher-label {
+    font-size: 0.8rem; font-weight: 900; color: var(--ink); text-transform: uppercase; margin-right: 4px;
+  }
+  .switch-btn {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 8px 16px; border-radius: 10px;
+    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
+    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
+    color: var(--ink); font-size: 0.86rem; font-weight: 800; cursor: pointer;
+    box-shadow: var(--emboss-sec);
+  }
+  .switch-btn:hover {
+    background: #eff6ff; border-color: var(--primary); color: var(--primary-dark);
+  }
+  .switch-btn.active {
     background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
     border-color: #1e40af; border-bottom: 3px solid #172554; color: #fff;
+    box-shadow: var(--emboss-btn);
   }
 
   main.container { flex: 1; }
@@ -117,18 +128,18 @@
   <div class="container">
     <span class="hero-badge">Information &amp; Legal</span>
     <h1>Colette-Calculator — About, Contact, Terms &amp; Disclaimer</h1>
-    <p>Switch between About, Contact, Terms, and Disclaimer using the buttons above or the links in the footer.</p>
+    <p>Use the switcher buttons below or the links in the footer to switch between About, Contact, Terms, and Disclaimer.</p>
   </div>
 </section>
 
-<div class="jump-strip">
-  <div class="container jump-inner">
-    <span class="jump-label">Section:</span>
-    <button type="button" class="tab-btn active" data-sec="about">About</button>
-    <button type="button" class="tab-btn" data-sec="contact">Contact</button>
-    <button type="button" class="tab-btn" data-sec="terms">Terms</button>
-    <button type="button" class="tab-btn" data-sec="disclaimer">Disclaimer</button>
-    <button type="button" class="tab-btn" data-sec="all">Show All</button>
+<div class="switcher-bar" role="region" aria-label="Page section switcher">
+  <div class="container switcher-inner">
+    <span class="switcher-label">Switch Section:</span>
+    <button type="button" id="btnSwitchAbout" class="switch-btn active" data-sec="about">About</button>
+    <button type="button" id="btnSwitchContact" class="switch-btn" data-sec="contact">Contact</button>
+    <button type="button" id="btnSwitchTerms" class="switch-btn" data-sec="terms">Terms</button>
+    <button type="button" id="btnSwitchDisclaimer" class="switch-btn" data-sec="disclaimer">Disclaimer</button>
+    <button type="button" id="btnSwitchAll" class="switch-btn" data-sec="all">Show All</button>
   </div>
 </div>
 
@@ -235,7 +246,7 @@
       }
     });
 
-    document.querySelectorAll(".tab-btn").forEach(function (btn) {
+    document.querySelectorAll(".switch-btn[data-sec]").forEach(function (btn) {
       btn.classList.toggle("active", btn.getAttribute("data-sec") === target);
     });
 
@@ -256,7 +267,7 @@
       setActiveSection(readHashSection());
     });
 
-    document.querySelectorAll(".tab-btn[data-sec]").forEach(function (btn) {
+    document.querySelectorAll(".switch-btn[data-sec]").forEach(function (btn) {
       btn.addEventListener("click", function () {
         var sec = this.getAttribute("data-sec");
         window.location.hash = sec;
