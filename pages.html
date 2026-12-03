@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+ <!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -22,7 +22,7 @@
     border-bottom: 2px solid #94a3b8;
     position: sticky;
     top: 0;
-    z-index: 999;
+    z-index: 50;
   }
   .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
   .brand { font-weight: 900; font-size: 1.25rem; color: #0f172a; text-decoration: none; }
@@ -49,7 +49,7 @@
     color: #ffffff;
   }
 
-  main.container { flex: 1; padding-top: 24px; padding-bottom: 36px; }
+  main.container { flex: 1; padding-top: 20px; padding-bottom: 36px; }
   .info-card {
     display: none;
     background: #ffffff;
@@ -57,6 +57,7 @@
     border-top: 6px solid #1a73e8;
     border-radius: 14px;
     padding: 24px;
+    margin-top: 16px;
   }
   .info-card.is-visible { display: block; }
   .field { margin-bottom: 12px; }
@@ -95,20 +96,17 @@
       <a href="pages.html" class="active">About &amp; Legal</a>
     </nav>
   </div>
-
-  <!-- VISIBLE SWITCHER BAR -->
-  <div id="switcherBar" style="display:block !important; visibility:visible !important; background:#dbeafe; border-top:2px solid #3b82f6; padding:10px 0;">
-    <div class="container" style="display:flex !important; flex-wrap:wrap; align-items:center; gap:8px;">
-      <span style="font-weight:900; font-size:0.85rem; color:#0f172a; text-transform:uppercase;">Switcher Bar:</span>
-      <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
-      <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
-      <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
-      <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
-    </div>
-  </div>
 </header>
 
 <main class="container">
+
+  <div id="switcherBar" style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; background:#ffffff; border:2px solid #475569; border-radius:10px; padding:10px 14px;">
+    <span style="font-weight:900; font-size:0.85rem; color:#0f172a; text-transform:uppercase;">Switcher Bar:</span>
+    <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
+    <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
+    <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
+    <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
+  </div>
 
   <section class="info-card is-visible" id="about">
     <h1>01 — About Colette-Calculator</h1>
