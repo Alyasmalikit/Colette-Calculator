@@ -4,218 +4,166 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Colette-Calculator | About, Contact, Terms &amp; Disclaimer</title>
-<meta name="description" content="About Colette-Calculator, contact details, terms of use, and disclaimer.">
 <style>
-  :root {
-    --ink: #0f172a; --muted: #334155; --primary: #1a73e8; --primary-hover: #1557b0;
-    --primary-dark: #103c8c; --radius: 16px;
-    --emboss-card: 0 12px 28px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --emboss-btn: 0 3px 0 #103c8c, 0 6px 12px rgba(26, 115, 232, 0.25);
-    --emboss-sec: 0 3px 0 #64748b, 0 4px 8px rgba(15, 23, 42, 0.08);
-  }
   *, *::before, *::after { box-sizing: border-box; }
   body {
-    margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(180deg, #d7e3f4 0%, #edf2f8 45%, #e2e8f0 100%);
-    color: var(--ink); line-height: 1.65; min-height: 100vh; display: flex; flex-direction: column;
+    margin: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    background: #e2e8f0;
+    color: #0f172a;
+    line-height: 1.65;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
   }
   .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
   .site-header {
-    background: #ffffff; border-bottom: 2px solid #94a3b8;
-    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); position: sticky; top: 0; z-index: 30;
+    background: #ffffff;
+    border-bottom: 2px solid #94a3b8;
+    position: sticky;
+    top: 0;
+    z-index: 999;
   }
   .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
-  .brand { font-weight: 900; font-size: 1.26rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
-  .brand-dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); box-shadow: 0 0 0 3px #bfdbfe; display: inline-block; }
+  .brand { font-weight: 900; font-size: 1.25rem; color: #0f172a; text-decoration: none; }
   .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; }
   .nav-menu a {
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ink); background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 9px; white-space: nowrap;
+    color: #0f172a; background: #f1f5f9; border: 1.5px solid #64748b;
+    text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 8px;
   }
-  .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
+  .nav-menu a.active { color: #fff; background: #1d4ed8; border-color: #1e40af; }
 
-  .switcher-bar {
-    background: #eff6ff;
-    border-top: 1.5px solid #bfdbfe;
-    padding: 10px 0;
-  }
-  .switcher-inner {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 8px;
-  }
-  .switcher-label {
-    font-size: 0.82rem;
-    font-weight: 900;
-    color: #0f172a;
-    text-transform: uppercase;
-    margin-right: 4px;
-  }
   .sw-btn {
-    padding: 7px 15px;
-    border-radius: 9px;
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    border: 1.5px solid #64748b;
-    border-bottom: 3px solid #475569;
+    padding: 8px 16px;
+    border-radius: 8px;
+    background: #ffffff;
+    border: 2px solid #475569;
     color: #0f172a;
-    font-size: 0.85rem;
+    font-size: 0.88rem;
     font-weight: 800;
     cursor: pointer;
-    box-shadow: var(--emboss-sec);
   }
-  .sw-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary-dark); }
   .sw-btn.active {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af;
-    border-bottom: 3px solid #172554;
+    background: #1d4ed8;
+    border-color: #1e3a8a;
     color: #ffffff;
-    box-shadow: var(--emboss-btn);
   }
 
-  main.container { flex: 1; }
-  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 24px 0 36px; }
+  main.container { flex: 1; padding-top: 24px; padding-bottom: 36px; }
   .info-card {
     display: none;
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    border: 2px solid #3b82f6; border-top: 6px solid var(--primary); border-bottom: 4px solid #2563eb;
-    border-radius: var(--radius); padding: 24px; box-shadow: var(--emboss-card);
+    background: #ffffff;
+    border: 2px solid #3b82f6;
+    border-top: 6px solid #1a73e8;
+    border-radius: 14px;
+    padding: 24px;
   }
   .info-card.is-visible { display: block; }
-  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 2px solid #e2e8f0; }
-  .card-head h1, .card-head h2 { margin: 0; font-size: 1.3rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-  .step-tag { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font-size: 0.8rem; font-weight: 900; padding: 4px 11px; border-radius: 8px; }
-  .info-card p, .info-card li { color: var(--muted); font-size: 0.95rem; }
-  .info-card ul { padding-left: 20px; margin: 10px 0; }
-  .info-card li { margin-bottom: 6px; }
-
-  .contact-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 16px; margin-top: 14px; }
   .field { margin-bottom: 12px; }
-  .field label { display: block; font-size: 0.82rem; font-weight: 800; color: var(--muted); margin-bottom: 5px; }
+  .field label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; }
   .field input, .field textarea {
-    width: 100%; padding: 9px 12px; border: 2px solid #64748b; border-radius: 9px;
-    font-size: 0.94rem; font-weight: 600; font-family: inherit; background: #fff; color: var(--ink);
+    width: 100%; padding: 9px 12px; border: 2px solid #64748b; border-radius: 8px; font-size: 0.94rem; font-family: inherit;
   }
-  .btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #1e40af; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer; box-shadow: var(--emboss-btn); }
-  .btn:hover { background: var(--primary-hover); }
-  .status-msg { margin-top: 10px; padding: 10px 14px; border-radius: 9px; background: #dbeafe; border: 1.5px solid #3b82f6; color: var(--primary-dark); font-size: 0.88rem; font-weight: 800; display: none; }
-  .status-msg.is-error { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
-
-  .site-footer { width: 100%; border-top: 2px solid #94a3b8; background: #ffffff; padding: 26px 0 34px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: auto; }
-  .footer-links { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .btn-send {
+    background: #1d4ed8; color: #fff; border: none; padding: 10px 20px;
+    border-radius: 8px; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+  }
+  .status-msg {
+    margin-top: 10px; padding: 10px 14px; border-radius: 8px;
+    background: #dbeafe; border: 1.5px solid #3b82f6; color: #1e3a8a; font-weight: 800; display: none;
+  }
+  .site-footer {
+    background: #ffffff; border-top: 2px solid #94a3b8;
+    padding: 24px 0 32px; text-align: center; margin-top: auto;
+  }
+  .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
   .footer-links a {
-    display: inline-flex; align-items: center; justify-content: center;
-    padding: 7px 14px; border-radius: 9px;
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    color: var(--ink); text-decoration: none; font-weight: 800; font-size: 0.85rem; cursor: pointer;
-    box-shadow: var(--emboss-sec);
+    padding: 7px 14px; border-radius: 8px; background: #f1f5f9;
+    border: 1.5px solid #64748b; color: #0f172a; text-decoration: none; font-weight: 800; font-size: 0.85rem;
   }
-  .footer-links a:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
-  .footer-links a.active-link {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af; border-bottom: 3px solid #172554;
-    color: #ffffff; box-shadow: var(--emboss-btn);
-  }
+  .footer-links a.active-link { background: #1d4ed8; border-color: #1e3a8a; color: #ffffff; }
 </style>
 </head>
 <body>
 
 <header class="site-header">
   <div class="container nav-bar">
-    <a href="index.html" class="brand"><span class="brand-dot"></span>Colette-Calculator</a>
+    <a href="index.html" class="brand">Colette-Calculator</a>
     <nav class="nav-menu">
       <a href="index.html">Home (Tools 01–03)</a>
       <a href="page2.html">Page 2 (Tools 04–06)</a>
       <a href="pages.html" class="active">About &amp; Legal</a>
     </nav>
   </div>
-  <div class="switcher-bar" id="switcherBar" role="navigation" aria-label="Section switcher">
-    <div class="container switcher-inner">
-      <span class="switcher-label">Switcher:</span>
+
+  <!-- VISIBLE SWITCHER BAR -->
+  <div id="switcherBar" style="display:block !important; visibility:visible !important; background:#dbeafe; border-top:2px solid #3b82f6; padding:10px 0;">
+    <div class="container" style="display:flex !important; flex-wrap:wrap; align-items:center; gap:8px;">
+      <span style="font-weight:900; font-size:0.85rem; color:#0f172a; text-transform:uppercase;">Switcher Bar:</span>
       <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
       <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
       <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
       <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
-      <button type="button" class="sw-btn" data-sec="all" onclick="selectSection('all')">All Sections</button>
     </div>
   </div>
 </header>
 
 <main class="container">
-  <div class="page-flow">
 
-    <section class="info-card is-visible" id="about">
-      <div class="card-head">
-        <h1><span class="step-tag">01</span> About Colette-Calculator</h1>
+  <section class="info-card is-visible" id="about">
+    <h1>01 — About Colette-Calculator</h1>
+    <p>Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.</p>
+    <ul>
+      <li><strong>Page 1 (Tools 01–03):</strong> Time slot adder, break subtractor, and hours-minutes &harr; hundredths (1/100e) converter.</li>
+      <li><strong>Page 2 (Tools 04–06):</strong> Weekly timesheet with local save, overtime pay estimator, and hip roof framing calculator with live SVG diagram.</li>
+      <li><strong>Privacy:</strong> All calculations run directly in your browser without sending your inputs to an external server.</li>
+    </ul>
+  </section>
+
+  <section class="info-card" id="contact">
+    <h2>02 — Contact</h2>
+    <p>Have a question, bug report, or feature idea? Fill out the fields below and send your message.</p>
+    <form id="contactForm" onsubmit="return sendContactMessage(event)">
+      <div class="field">
+        <label for="cName">Your Name</label>
+        <input type="text" id="cName" placeholder="e.g. Alex Martin" required>
       </div>
-      <p>Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.</p>
-      <ul>
-        <li><strong>Page 1 (Tools 01–03):</strong> Time slot adder, break subtractor, and hours-minutes &harr; hundredths (1/100e) converter.</li>
-        <li><strong>Page 2 (Tools 04–06):</strong> Weekly timesheet with local save, overtime pay estimator, and hip roof framing calculator with live SVG diagram.</li>
-        <li><strong>Privacy:</strong> All calculations run directly in your browser without sending your inputs to an external server.</li>
-      </ul>
-    </section>
-
-    <section class="info-card" id="contact">
-      <div class="card-head">
-        <h2><span class="step-tag">02</span> Contact</h2>
+      <div class="field">
+        <label for="cEmail">Your Email</label>
+        <input type="email" id="cEmail" placeholder="e.g. alex@example.com" required>
       </div>
-      <p>Have a question, bug report, or feature idea? Fill out the fields below and send your message.</p>
-      <form id="contactForm" onsubmit="return sendContactMessage(event)">
-        <div class="contact-grid">
-          <div>
-            <div class="field">
-              <label for="cName">Your Name</label>
-              <input type="text" id="cName" placeholder="e.g. Alex Martin" required>
-            </div>
-            <div class="field">
-              <label for="cEmail">Your Email</label>
-              <input type="email" id="cEmail" placeholder="e.g. alex@example.com" required>
-            </div>
-            <div class="field">
-              <label for="cSubject">Subject</label>
-              <input type="text" id="cSubject" placeholder="e.g. Colette-Calculator Feedback" required>
-            </div>
-          </div>
-          <div>
-            <div class="field">
-              <label for="cMsg">Message</label>
-              <textarea id="cMsg" rows="6" placeholder="Write your message here..." required></textarea>
-            </div>
-            <button type="submit" class="btn">Send Message</button>
-            <div id="contactStatus" class="status-msg" role="status"></div>
-          </div>
-        </div>
-      </form>
-    </section>
-
-    <section class="info-card" id="terms">
-      <div class="card-head">
-        <h2><span class="step-tag">03</span> Terms of Use</h2>
+      <div class="field">
+        <label for="cSubject">Subject</label>
+        <input type="text" id="cSubject" placeholder="e.g. Colette-Calculator Feedback" required>
       </div>
-      <p>By using Colette-Calculator, you agree to the following terms:</p>
-      <ul>
-        <li><strong>Free Access:</strong> Calculators are provided free of charge for personal and work reference.</li>
-        <li><strong>Browser Storage:</strong> Weekly timesheet entries are saved locally in your browser's <code>localStorage</code> and can be cleared by resetting or clearing site data.</li>
-        <li><strong>Availability:</strong> Tools are maintained on a best-effort basis without uptime guarantees.</li>
-      </ul>
-    </section>
-
-    <section class="info-card" id="disclaimer">
-      <div class="card-head">
-        <h2><span class="step-tag">04</span> Disclaimer</h2>
+      <div class="field">
+        <label for="cMsg">Message</label>
+        <textarea id="cMsg" rows="5" placeholder="Write your message here..." required></textarea>
       </div>
-      <p>All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
-      <ul>
-        <li><strong>Hours &amp; Pay:</strong> Overtime and pay estimates do not replace official payroll records, tax rules, or employment contracts.</li>
-        <li><strong>Roof Framing:</strong> Hip roof lengths, pitches, cut angles, and surface areas are theoretical values and should always be verified on site before cutting or building.</li>
-      </ul>
-    </section>
+      <button type="submit" class="btn-send">Send Message</button>
+      <div id="contactStatus" class="status-msg" role="status"></div>
+    </form>
+  </section>
 
-  </div>
+  <section class="info-card" id="terms">
+    <h2>03 — Terms of Use</h2>
+    <p>By using Colette-Calculator, you agree to the following terms:</p>
+    <ul>
+      <li><strong>Free Access:</strong> Calculators are provided free of charge for personal and work reference.</li>
+      <li><strong>Browser Storage:</strong> Weekly timesheet entries are saved locally in your browser's <code>localStorage</code> and can be cleared by resetting or clearing site data.</li>
+      <li><strong>Availability:</strong> Tools are maintained on a best-effort basis without uptime guarantees.</li>
+    </ul>
+  </section>
+
+  <section class="info-card" id="disclaimer">
+    <h2>04 — Disclaimer</h2>
+    <p>All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
+    <ul>
+      <li><strong>Hours &amp; Pay:</strong> Overtime and pay estimates do not replace official payroll records, tax rules, or employment contracts.</li>
+      <li><strong>Roof Framing:</strong> Hip roof lengths, pitches, cut angles, and surface areas are theoretical values and should always be verified on site before cutting or building.</li>
+    </ul>
+  </section>
+
 </main>
 
 <footer class="site-footer">
@@ -236,30 +184,20 @@
 var VALID_SECTIONS = ["about", "contact", "terms", "disclaimer"];
 
 function selectSection(sec) {
-  var target = (sec === "all" || VALID_SECTIONS.indexOf(sec) !== -1) ? sec : "about";
-
+  var target = VALID_SECTIONS.indexOf(sec) !== -1 ? sec : "about";
   for (var i = 0; i < VALID_SECTIONS.length; i++) {
     var id = VALID_SECTIONS[i];
     var card = document.getElementById(id);
-    if (card) {
-      if (target === "all" || id === target) {
-        card.classList.add("is-visible");
-      } else {
-        card.classList.remove("is-visible");
-      }
-    }
+    if (card) card.classList.toggle("is-visible", id === target);
   }
-
   var btns = document.querySelectorAll(".sw-btn");
   for (var j = 0; j < btns.length; j++) {
     btns[j].classList.toggle("active", btns[j].getAttribute("data-sec") === target);
   }
-
   var links = document.querySelectorAll(".footer-links a[data-sec]");
   for (var k = 0; k < links.length; k++) {
     links[k].classList.toggle("active-link", links[k].getAttribute("data-sec") === target);
   }
-
   if (window.location.hash !== "#" + target) {
     history.replaceState(null, "", "#" + target);
   }
@@ -275,19 +213,7 @@ function switchFooterPage(e, sec) {
 function sendContactMessage(e) {
   e.preventDefault();
   var name = document.getElementById("cName").value.trim();
-  var email = document.getElementById("cEmail").value.trim();
-  var subj = document.getElementById("cSubject").value.trim();
-  var msg = document.getElementById("cMsg").value.trim();
   var status = document.getElementById("contactStatus");
-
-  if (!name || !email || !subj || !msg) {
-    status.className = "status-msg is-error";
-    status.textContent = "Please fill in all fields before sending.";
-    status.style.display = "block";
-    return false;
-  }
-
-  status.className = "status-msg";
   status.textContent = "Thank you, " + name + "! Your message has been sent.";
   status.style.display = "block";
   document.getElementById("contactForm").reset();
