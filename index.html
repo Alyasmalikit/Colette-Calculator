@@ -469,6 +469,19 @@
     }
   };
 
+  function setupCleanZeroInputs() {
+    document.querySelectorAll('input[type="number"]').forEach(el => {
+      el.addEventListener("focus", function () {
+        if (this.value === "0" || this.value === "0.00") this.value = "";
+      });
+      el.addEventListener("blur", function () {
+        if (this.value.trim() === "") {
+          this.value = this.id === "convDecIn" ? "0.00" : "0";
+        }
+      });
+    });
+  }
+
   function clampNonNeg(el) { const v = parseFloat(el.value); if (!Number.isNaN(v) && v < 0) el.value = "0"; }
   function clampMins(el) { const v = parseFloat(el.value); if (!Number.isNaN(v)) { if (v < 0) el.value = "0"; else if (v > 59) el.value = "59"; } }
   function fmtHM(mins) { const abs = Math.abs(Math.round(mins)); return `${String(Math.floor(abs / 60)).padStart(2, "0")}h ${String(abs % 60).padStart(2, "0")}min`; }
@@ -536,6 +549,7 @@
 
   document.addEventListener("DOMContentLoaded", function () {
     try { const s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "fr") lang = s; } catch (e) {}
+    setupCleanZeroInputs();
     document.getElementById("addSlotBtn").addEventListener("click", () => { slots.push({ start: "00:00", end: "00:00", active: true }); renderSlots(); });
     document.getElementById("demoSlotsBtn").addEventListener("click", () => { slots = [{ start: "08:00", end: "12:00", active: true }, { start: "13:00", end: "17:30", active: true }]; renderSlots(); });
     document.getElementById("resetSlotsBtn").addEventListener("click", () => { slots = [{ start: "00:00", end: "00:00", active: true }, { start: "00:00", end: "00:00", active: true }]; renderSlots(); });
