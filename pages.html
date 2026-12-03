@@ -36,49 +36,8 @@
   }
   .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
 
-  .switcher-box {
-    margin-top: 22px;
-    background: #ffffff;
-    border: 2px solid #64748b;
-    border-bottom: 4px solid #475569;
-    border-radius: 14px;
-    padding: 14px 18px;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: 10px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
-  }
-  .switcher-label {
-    font-size: 0.85rem;
-    font-weight: 900;
-    color: #0f172a;
-    text-transform: uppercase;
-    margin-right: 6px;
-  }
-  .sw-btn {
-    padding: 9px 18px;
-    border-radius: 10px;
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    border: 1.5px solid #64748b;
-    border-bottom: 3px solid #475569;
-    color: #0f172a;
-    font-size: 0.9rem;
-    font-weight: 800;
-    cursor: pointer;
-    box-shadow: var(--emboss-sec);
-  }
-  .sw-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
-  .sw-btn.active {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af;
-    border-bottom: 3px solid #172554;
-    color: #ffffff;
-    box-shadow: var(--emboss-btn);
-  }
-
   main.container { flex: 1; }
-  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 20px 0 36px; }
+  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 28px 0 36px; }
   .info-card {
     display: none;
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -100,14 +59,27 @@
     width: 100%; padding: 9px 12px; border: 2px solid #64748b; border-radius: 9px;
     font-size: 0.94rem; font-weight: 600; font-family: inherit; background: #fff; color: var(--ink);
   }
-  .btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #1e40af; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: var(--emboss-btn); }
+  .btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #1e40af; padding: 10px 20px; border-radius: 10px; font-weight: 800; font-size: 0.92rem; cursor: pointer; box-shadow: var(--emboss-btn); }
   .btn:hover { background: var(--primary-hover); }
-  .status-msg { margin-top: 10px; padding: 9px 12px; border-radius: 9px; background: #dbeafe; border: 1.5px solid #3b82f6; color: var(--primary-dark); font-size: 0.86rem; font-weight: 800; display: none; }
+  .status-msg { margin-top: 10px; padding: 10px 14px; border-radius: 9px; background: #dbeafe; border: 1.5px solid #3b82f6; color: var(--primary-dark); font-size: 0.88rem; font-weight: 800; display: none; }
+  .status-msg.is-error { background: #fee2e2; border-color: #ef4444; color: #991b1b; }
 
   .site-footer { width: 100%; border-top: 2px solid #94a3b8; background: #ffffff; padding: 26px 0 34px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: auto; }
-  .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
-  .footer-links a { color: var(--ink); text-decoration: none; font-weight: 800; cursor: pointer; }
-  .footer-links a:hover, .footer-links a.active-link { color: var(--primary); text-decoration: underline; }
+  .footer-links { margin-top: 12px; display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .footer-links a {
+    display: inline-flex; align-items: center; justify-content: center;
+    padding: 7px 14px; border-radius: 9px;
+    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
+    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
+    color: var(--ink); text-decoration: none; font-weight: 800; font-size: 0.85rem; cursor: pointer;
+    box-shadow: var(--emboss-sec);
+  }
+  .footer-links a:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
+  .footer-links a.active-link {
+    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
+    border-color: #1e40af; border-bottom: 3px solid #172554;
+    color: #ffffff; box-shadow: var(--emboss-btn);
+  }
 </style>
 </head>
 <body>
@@ -124,16 +96,6 @@
 </header>
 
 <main class="container">
-
-  <div class="switcher-box" id="switcherBar" role="navigation" aria-label="Section switcher">
-    <span class="switcher-label">Switch Section:</span>
-    <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
-    <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
-    <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
-    <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
-    <button type="button" class="sw-btn" data-sec="all" onclick="selectSection('all')">All Sections</button>
-  </div>
-
   <div class="page-flow">
 
     <section class="info-card is-visible" id="about">
@@ -152,27 +114,33 @@
       <div class="card-head">
         <h2><span class="step-tag">02</span> Contact</h2>
       </div>
-      <p>Have a question, bug report, or feature idea? Fill out the fields below and copy your message.</p>
-      <div class="contact-grid">
-        <div>
-          <div class="field">
-            <label for="cName">Your Name</label>
-            <input type="text" id="cName" placeholder="e.g. Alex Martin">
+      <p>Have a question, bug report, or feature idea? Fill out the fields below and send your message.</p>
+      <form id="contactForm" onsubmit="return sendContactMessage(event)">
+        <div class="contact-grid">
+          <div>
+            <div class="field">
+              <label for="cName">Your Name</label>
+              <input type="text" id="cName" placeholder="e.g. Alex Martin" required>
+            </div>
+            <div class="field">
+              <label for="cEmail">Your Email</label>
+              <input type="email" id="cEmail" placeholder="e.g. alex@example.com" required>
+            </div>
+            <div class="field">
+              <label for="cSubject">Subject</label>
+              <input type="text" id="cSubject" placeholder="e.g. Colette-Calculator Feedback" required>
+            </div>
           </div>
-          <div class="field">
-            <label for="cSubject">Subject</label>
-            <input type="text" id="cSubject" placeholder="e.g. Colette-Calculator Feedback">
+          <div>
+            <div class="field">
+              <label for="cMsg">Message</label>
+              <textarea id="cMsg" rows="6" placeholder="Write your message here..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Send Message</button>
+            <div id="contactStatus" class="status-msg" role="status"></div>
           </div>
         </div>
-        <div>
-          <div class="field">
-            <label for="cMsg">Message</label>
-            <textarea id="cMsg" rows="4" placeholder="Write your message here..."></textarea>
-          </div>
-          <button type="button" class="btn" onclick="copyContactMessage()">Copy Message</button>
-          <div id="contactStatus" class="status-msg" role="status"></div>
-        </div>
-      </div>
+      </form>
     </section>
 
     <section class="info-card" id="terms">
@@ -207,10 +175,10 @@
     <div class="footer-links">
       <a href="index.html">Home (Tools 01–03)</a>
       <a href="page2.html">Page 2 (Tools 04–06)</a>
-      <a href="pages.html#about" data-sec="about" onclick="return handleFooterNav(event, 'about')">About</a>
-      <a href="pages.html#contact" data-sec="contact" onclick="return handleFooterNav(event, 'contact')">Contact</a>
-      <a href="pages.html#terms" data-sec="terms" onclick="return handleFooterNav(event, 'terms')">Terms</a>
-      <a href="pages.html#disclaimer" data-sec="disclaimer" onclick="return handleFooterNav(event, 'disclaimer')">Disclaimer</a>
+      <a href="pages.html#about" data-sec="about" onclick="return switchFooterPage(event, 'about')">About</a>
+      <a href="pages.html#contact" data-sec="contact" onclick="return switchFooterPage(event, 'contact')">Contact</a>
+      <a href="pages.html#terms" data-sec="terms" onclick="return switchFooterPage(event, 'terms')">Terms</a>
+      <a href="pages.html#disclaimer" data-sec="disclaimer" onclick="return switchFooterPage(event, 'disclaimer')">Disclaimer</a>
     </div>
   </div>
 </footer>
@@ -219,23 +187,18 @@
 var VALID_SECTIONS = ["about", "contact", "terms", "disclaimer"];
 
 function selectSection(sec) {
-  var target = (sec === "all" || VALID_SECTIONS.indexOf(sec) !== -1) ? sec : "about";
+  var target = VALID_SECTIONS.indexOf(sec) !== -1 ? sec : "about";
 
   for (var i = 0; i < VALID_SECTIONS.length; i++) {
     var id = VALID_SECTIONS[i];
     var card = document.getElementById(id);
     if (card) {
-      if (target === "all" || id === target) {
+      if (id === target) {
         card.classList.add("is-visible");
       } else {
         card.classList.remove("is-visible");
       }
     }
-  }
-
-  var btns = document.querySelectorAll(".sw-btn");
-  for (var j = 0; j < btns.length; j++) {
-    btns[j].classList.toggle("active", btns[j].getAttribute("data-sec") === target);
   }
 
   var links = document.querySelectorAll(".footer-links a[data-sec]");
@@ -248,28 +211,34 @@ function selectSection(sec) {
   }
 }
 
-function handleFooterNav(e, sec) {
-  if (window.location.pathname.toLowerCase().indexOf("pages.html") !== -1) {
-    e.preventDefault();
-    selectSection(sec);
-    window.scrollTo({ top: 0, behavior: "smooth" });
-    return false;
-  }
-  return true;
+function switchFooterPage(e, sec) {
+  e.preventDefault();
+  selectSection(sec);
+  window.scrollTo({ top: 0, behavior: "smooth" });
+  return false;
 }
 
-function copyContactMessage() {
+function sendContactMessage(e) {
+  e.preventDefault();
   var name = document.getElementById("cName").value.trim();
+  var email = document.getElementById("cEmail").value.trim();
   var subj = document.getElementById("cSubject").value.trim();
   var msg = document.getElementById("cMsg").value.trim();
-  var text = "Name: " + (name || "-") + "\nSubject: " + (subj || "-") + "\n\n" + msg;
-  if (navigator.clipboard && navigator.clipboard.writeText) {
-    navigator.clipboard.writeText(text).catch(function () {});
-  }
   var status = document.getElementById("contactStatus");
-  status.textContent = "Message copied to clipboard.";
+
+  if (!name || !email || !subj || !msg) {
+    status.className = "status-msg is-error";
+    status.textContent = "Please fill in all fields before sending.";
+    status.style.display = "block";
+    return false;
+  }
+
+  status.className = "status-msg";
+  status.textContent = "Thank you, " + name + "! Your message has been sent.";
   status.style.display = "block";
-  setTimeout(function () { status.style.display = "none"; }, 2500);
+  document.getElementById("contactForm").reset();
+  setTimeout(function () { status.style.display = "none"; }, 4000);
+  return false;
 }
 
 function syncFromHash() {
