@@ -36,39 +36,37 @@
   }
   .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
 
-  .switcher-box {
-    margin-top: 22px;
-    background: #ffffff;
-    border: 2px solid #64748b;
-    border-bottom: 4px solid #475569;
-    border-radius: 14px;
-    padding: 14px 18px;
+  .switcher-bar {
+    background: #eff6ff;
+    border-top: 1.5px solid #bfdbfe;
+    padding: 10px 0;
+  }
+  .switcher-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
-    box-shadow: 0 6px 16px rgba(15, 23, 42, 0.08);
+    gap: 8px;
   }
   .switcher-label {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     font-weight: 900;
     color: #0f172a;
     text-transform: uppercase;
-    margin-right: 6px;
+    margin-right: 4px;
   }
   .sw-btn {
-    padding: 9px 18px;
-    border-radius: 10px;
+    padding: 7px 15px;
+    border-radius: 9px;
     background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
     border: 1.5px solid #64748b;
     border-bottom: 3px solid #475569;
     color: #0f172a;
-    font-size: 0.9rem;
+    font-size: 0.85rem;
     font-weight: 800;
     cursor: pointer;
     box-shadow: var(--emboss-sec);
   }
-  .sw-btn:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
+  .sw-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary-dark); }
   .sw-btn.active {
     background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
     border-color: #1e40af;
@@ -78,7 +76,7 @@
   }
 
   main.container { flex: 1; }
-  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 20px 0 36px; }
+  .page-flow { display: flex; flex-direction: column; gap: 22px; padding: 24px 0 36px; }
   .info-card {
     display: none;
     background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
@@ -134,19 +132,19 @@
       <a href="pages.html" class="active">About &amp; Legal</a>
     </nav>
   </div>
+  <div class="switcher-bar" id="switcherBar" role="navigation" aria-label="Section switcher">
+    <div class="container switcher-inner">
+      <span class="switcher-label">Switcher:</span>
+      <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
+      <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
+      <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
+      <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
+      <button type="button" class="sw-btn" data-sec="all" onclick="selectSection('all')">All Sections</button>
+    </div>
+  </div>
 </header>
 
 <main class="container">
-
-  <div class="switcher-box" id="switcherBar" role="navigation" aria-label="Section switcher">
-    <span class="switcher-label">Switch Section:</span>
-    <button type="button" class="sw-btn active" data-sec="about" onclick="selectSection('about')">About</button>
-    <button type="button" class="sw-btn" data-sec="contact" onclick="selectSection('contact')">Contact</button>
-    <button type="button" class="sw-btn" data-sec="terms" onclick="selectSection('terms')">Terms</button>
-    <button type="button" class="sw-btn" data-sec="disclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
-    <button type="button" class="sw-btn" data-sec="all" onclick="selectSection('all')">All Sections</button>
-  </div>
-
   <div class="page-flow">
 
     <section class="info-card is-visible" id="about">
