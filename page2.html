@@ -3,167 +3,67 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Colette-Calculator | Page 2 — Feuille Hebdo, Salaire &amp; Toiture</title>
+<title>Colette-Calculator | Feuille Hebdo, Salaire &amp; Toiture en Croupe</title>
+<meta name="description" content="Feuille de pointage hebdomadaire imprimable, calculateur d'heures supplémentaires & salaire, et calculateur charpente toiture en croupe avec schéma SVG dynamique.">
+<link rel="canonical" href="https://alyasmalikit.github.io/Colette-Calculator/page2.html">
 <style>
   :root {
-    --bg: #e2e8f0;
-    --surface: #ffffff;
-    --ink: #0f172a;
-    --muted: #334155;
-    --border: #64748b;
-    --border-soft: #cbd5e1;
-    --primary: #1a73e8;
-    --primary-hover: #1557b0;
-    --primary-dark: #103c8c;
-    --soft: #dbeafe;
-    --warn-bg: #fef9c3;
-    --warn-border: #eab308;
-    --warn-ink: #713f12;
-    --radius: 16px;
-    --emboss-card: 0 10px 24px rgba(15, 23, 42, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.95);
-    --emboss-btn: 0 3px 0 #103c8c, 0 5px 10px rgba(26, 115, 232, 0.25);
+    --ink: #0f172a; --muted: #334155; --primary: #1a73e8; --primary-hover: #1557b0;
+    --primary-dark: #103c8c; --soft: #dbeafe; --warn-bg: #fef9c3; --warn-border: #eab308;
+    --warn-ink: #713f12; --radius: 16px;
+    --emboss-card: 0 12px 28px rgba(15, 23, 42, 0.11), inset 0 1px 0 rgba(255, 255, 255, 0.95);
+    --emboss-btn: 0 3px 0 #103c8c, 0 6px 12px rgba(26, 115, 232, 0.25);
     --emboss-sec: 0 3px 0 #64748b, 0 4px 8px rgba(15, 23, 42, 0.08);
   }
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
-  body {
-    margin: 0;
-    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
-    background: linear-gradient(180deg, #dce5f2 0%, #e8eef6 100%);
-    color: var(--ink);
-    line-height: 1.6;
-  }
-  .container { width: 100%; max-width: 1100px; margin: 0 auto; padding: 0 18px; }
-
-  .site-header {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border-bottom: 2px solid #94a3b8;
-    box-shadow: 0 4px 12px rgba(15, 23, 42, 0.08);
-    position: sticky; top: 0; z-index: 30;
-  }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; background: linear-gradient(180deg, #d7e3f4 0%, #edf2f8 45%, #e2e8f0 100%); color: var(--ink); line-height: 1.6; }
+  .container { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 18px; }
+  .site-header { background: rgba(255, 255, 255, 0.96); backdrop-filter: blur(8px); border-bottom: 2px solid #94a3b8; box-shadow: 0 4px 14px rgba(15, 23, 42, 0.08); position: sticky; top: 0; z-index: 30; }
   .nav-bar { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 10px; padding: 12px 0; }
-  .brand {
-    font-weight: 900; font-size: 1.24rem; color: var(--ink); text-decoration: none;
-    display: inline-flex; align-items: center; gap: 10px; letter-spacing: -0.02em;
-  }
-  .brand-dot {
-    width: 12px; height: 12px; border-radius: 50%; background: var(--primary);
-    box-shadow: 0 0 0 3px #bfdbfe; display: inline-block;
-  }
+  .brand { font-weight: 900; font-size: 1.26rem; color: var(--ink); text-decoration: none; display: inline-flex; align-items: center; gap: 10px; }
+  .brand-dot { width: 13px; height: 13px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #0ea5e9); box-shadow: 0 0 0 3px #bfdbfe; display: inline-block; }
   .nav-right { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; }
   .nav-menu { display: flex; flex-wrap: wrap; gap: 8px; }
-  .nav-menu a {
-    display: inline-flex; align-items: center; justify-content: center;
-    color: var(--ink); background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 9px; white-space: nowrap;
-  }
+  .nav-menu a { display: inline-flex; align-items: center; justify-content: center; color: var(--ink); background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1.5px solid #64748b; border-bottom: 3px solid #475569; text-decoration: none; font-size: 0.82rem; font-weight: 800; padding: 6px 12px; border-radius: 9px; white-space: nowrap; }
   .nav-menu a:hover { color: var(--primary-dark); background: #eff6ff; border-color: var(--primary); }
-  .nav-menu a.active {
-    color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    border-color: #1e40af; border-bottom: 3px solid #172554;
-  }
-  .lang-btn {
-    background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
-    color: #fff; border: 1px solid #0f172a; border-bottom: 3px solid #000;
-    padding: 6px 13px; border-radius: 9px; font-weight: 800; font-size: 0.82rem; cursor: pointer;
-  }
+  .nav-menu a.active { color: #fff; background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); border-color: #1e40af; border-bottom: 3px solid #172554; }
+  .lang-btn { background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%); color: #fff; border: 1px solid #0f172a; border-bottom: 3px solid #000; padding: 6px 13px; border-radius: 9px; font-weight: 800; font-size: 0.82rem; cursor: pointer; }
   .lang-btn:hover { background: var(--primary); border-color: var(--primary-dark); }
-
-  .page-head {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    border-bottom: 2px solid #cbd5e1;
-    padding: 24px 0 20px;
-  }
-  .page-head h1 { margin: 0 0 6px; font-size: clamp(1.5rem, 3.2vw, 2.1rem); font-weight: 900; letter-spacing: -0.02em; }
-  .page-head p { margin: 0; color: var(--muted); font-size: 0.96rem; font-weight: 500; max-width: 820px; }
-
+  .hero-banner { background: linear-gradient(135deg, #0f172a 0%, #1e3a8a 55%, #1d4ed8 100%); color: #fff; border-bottom: 3px solid #1e40af; padding: 28px 0 24px; }
+  .hero-badge { display: inline-block; background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.3); padding: 3px 12px; border-radius: 999px; font-size: 0.76rem; font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 10px; }
+  .hero-banner h1 { margin: 0 0 8px; font-size: clamp(1.55rem, 3.3vw, 2.2rem); font-weight: 900; }
+  .hero-banner p { margin: 0 0 16px; color: #dbeafe; font-size: 0.98rem; max-width: 820px; }
+  .hero-stats { display: flex; flex-wrap: wrap; gap: 10px; }
+  .stat-chip { background: rgba(15, 23, 42, 0.45); border: 1px solid rgba(147, 197, 253, 0.35); padding: 6px 13px; border-radius: 10px; font-size: 0.82rem; font-weight: 700; color: #eff6ff; }
   .jump-strip { background: #f8fafc; border-bottom: 2px solid #cbd5e1; padding: 11px 0; }
   .jump-inner { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; }
-  .jump-label { font-size: 0.78rem; font-weight: 900; color: var(--ink); text-transform: uppercase; letter-spacing: 0.04em; margin-right: 4px; }
-  .jump-pill {
-    display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px;
-    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-    border: 1.5px solid #60a5fa; border-bottom: 3px solid #2563eb;
-    color: var(--primary-dark); text-decoration: none; font-size: 0.82rem; font-weight: 800;
-  }
+  .jump-label { font-size: 0.78rem; font-weight: 900; color: var(--ink); text-transform: uppercase; margin-right: 4px; }
+  .jump-pill { display: inline-flex; align-items: center; gap: 6px; padding: 6px 13px; border-radius: 999px; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border: 1.5px solid #60a5fa; border-bottom: 3px solid #2563eb; color: var(--primary-dark); text-decoration: none; font-size: 0.82rem; font-weight: 800; }
   .jump-pill:hover { background: var(--primary); color: #fff; border-color: var(--primary-dark); }
-
-  .page-flow { display: flex; flex-direction: column; gap: 26px; padding: 26px 0 32px; }
-  .tool-card {
-    background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
-    border: 2px solid #3b82f6;
-    border-top: 6px solid var(--primary);
-    border-bottom: 4px solid #2563eb;
-    border-radius: var(--radius);
-    padding: 24px;
-    box-shadow: var(--emboss-card);
-    width: 100%;
-    scroll-margin-top: 78px;
-  }
-  .card-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0;
-  }
-  .card-head h2 { margin: 0; font-size: 1.22rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
-  .step-tag {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    color: #fff; font-size: 0.82rem; font-weight: 900; padding: 4px 11px; border-radius: 8px;
-    box-shadow: 0 2px 0 #1e3a8a;
-  }
-  .tool-status {
-    font-size: 0.76rem; font-weight: 900; color: var(--primary-dark);
-    background: #dbeafe; border: 1.5px solid #60a5fa; padding: 4px 11px; border-radius: 999px;
-  }
+  .page-flow { display: flex; flex-direction: column; gap: 26px; padding: 26px 0 34px; }
+  .tool-card { background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%); border: 2px solid #3b82f6; border-top: 6px solid var(--primary); border-bottom: 4px solid #2563eb; border-radius: var(--radius); padding: 24px; box-shadow: var(--emboss-card); width: 100%; scroll-margin-top: 78px; }
+  .card-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 12px; border-bottom: 2px solid #e2e8f0; }
+  .card-head h2 { margin: 0; font-size: 1.24rem; font-weight: 900; display: flex; align-items: center; gap: 10px; }
+  .step-tag { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; font-size: 0.82rem; font-weight: 900; padding: 4px 11px; border-radius: 8px; box-shadow: 0 2px 0 #1e3a8a; }
+  .tool-status { font-size: 0.76rem; font-weight: 900; color: var(--primary-dark); background: #dbeafe; border: 1.5px solid #60a5fa; padding: 4px 11px; border-radius: 999px; }
   .tool-intro { margin: 0 0 18px; color: var(--muted); font-size: 0.95rem; font-weight: 500; }
-
-  .tool-meta-grid {
-    display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
-    gap: 14px; margin-top: 20px; padding-top: 16px; border-top: 2px solid #e2e8f0;
-  }
-  .meta-box {
-    background: #ffffff; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
-    border-radius: 12px; padding: 14px 16px;
-  }
+  .tool-meta-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr)); gap: 14px; margin-top: 20px; padding-top: 16px; border-top: 2px solid #e2e8f0; }
+  .meta-box { background: #ffffff; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8; border-radius: 12px; padding: 14px 16px; }
   .meta-box h3 { margin: 0 0 6px; font-size: 0.96rem; font-weight: 800; color: var(--ink); }
   .meta-box p, .meta-list { margin: 0; color: var(--muted); font-size: 0.9rem; }
   .meta-list { padding-left: 18px; }
-  .meta-list li { margin-bottom: 5px; }
-
-  .between-content {
-    background: #ffffff; border: 1.5px solid #94a3b8; border-left: 6px solid var(--primary);
-    border-bottom: 3px solid #64748b; border-radius: var(--radius); padding: 18px 20px;
-    box-shadow: var(--emboss-card);
-  }
-  .between-content h3 { margin: 0 0 6px; font-size: 1.04rem; font-weight: 800; }
-  .between-content p, .between-list { margin: 0 0 8px; color: var(--muted); font-size: 0.92rem; }
-  .between-list { padding-left: 18px; }
-  .between-list li { margin-bottom: 4px; }
-  .example-strip {
-    padding: 10px 13px; background: #eff6ff; border: 1.5px solid #93c5fd;
-    border-radius: 9px; font-size: 0.88rem; font-weight: 800; color: var(--primary-dark);
-  }
-
-  .ad-box {
-    width: 100%; min-height: 96px; padding: 14px 16px;
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 2px dashed #64748b; border-radius: var(--radius);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 5px;
-  }
+  .between-content { background: #ffffff; border: 1.5px solid #94a3b8; border-left: 6px solid var(--primary); border-bottom: 3px solid #64748b; border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--emboss-card); }
+  .between-content h3 { margin: 0 0 8px; font-size: 1.06rem; font-weight: 900; }
+  details.faq-item { background: #f8fafc; border: 1.5px solid #cbd5e1; border-radius: 10px; padding: 10px 14px; margin-top: 10px; }
+  details.faq-item summary { font-weight: 800; cursor: pointer; color: var(--ink); font-size: 0.93rem; }
+  details.faq-item p { margin: 8px 0 0; color: var(--muted); font-size: 0.9rem; }
+  .ad-box { width: 100%; min-height: 92px; padding: 14px 16px; background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 2px dashed #64748b; border-radius: var(--radius); display: flex; flex-direction: column; align-items: center; justify-content: center; text-align: center; gap: 5px; }
   .ad-tag { font-size: 0.7rem; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink); background: #e2e8f0; border: 1px solid #94a3b8; padding: 2px 9px; border-radius: 999px; }
   .ad-placeholder-text { font-size: 0.84rem; color: var(--muted); font-weight: 700; }
-
-  .week-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;
-    padding: 12px 16px; background: #ffffff; border: 1.5px solid #94a3b8; border-bottom: 3px solid #64748b;
-    border-radius: 12px; margin-bottom: 14px;
-  }
+  .week-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; padding: 12px 16px; background: #ffffff; border: 1.5px solid #94a3b8; border-bottom: 3px solid #64748b; border-radius: 12px; margin-bottom: 14px; }
   .week-nav { display: flex; flex-wrap: wrap; gap: 8px; }
-  .day-box {
-    display: grid; grid-template-columns: 175px minmax(0, 1fr) 175px; gap: 12px; align-items: start;
-    border: 1.5px solid #94a3b8; border-bottom: 3px solid #64748b;
-    border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; background: #ffffff;
-  }
+  .day-box { display: grid; grid-template-columns: 175px minmax(0, 1fr) 175px; gap: 12px; align-items: start; border: 1.5px solid #94a3b8; border-bottom: 3px solid #64748b; border-radius: 12px; padding: 11px 14px; margin-bottom: 10px; background: #ffffff; }
   .day-box.off { opacity: 0.55; background: #f1f5f9; }
   @media (max-width: 820px) { .day-box { grid-template-columns: 1fr; } }
   .day-title { font-weight: 800; font-size: 0.94rem; display: inline-flex; align-items: center; gap: 8px; padding-top: 6px; }
@@ -171,129 +71,47 @@
   .slots-col { display: flex; flex-direction: column; gap: 8px; }
   .slot-row { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) 114px 86px 36px; gap: 8px; align-items: center; }
   @media (max-width: 560px) { .slot-row { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
-
-  input[type="time"], input[type="number"] {
-    width: 100%; min-width: 0; padding: 9px 11px;
-    border: 2px solid #64748b; border-radius: 9px;
-    font-size: 0.95rem; font-weight: 800; background: #ffffff; color: var(--ink);
-    box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08);
-  }
+  input[type="time"], input[type="number"] { width: 100%; min-width: 0; padding: 9px 11px; border: 2px solid #64748b; border-radius: 9px; font-size: 0.95rem; font-weight: 800; background: #ffffff; color: var(--ink); box-shadow: inset 0 2px 4px rgba(15, 23, 42, 0.08); }
   input:focus { outline: none; border-color: var(--primary); box-shadow: 0 0 0 3px rgba(26, 115, 232, 0.22); }
-  .out-pill {
-    padding: 8px 10px;
-    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-    border: 2px solid #3b82f6; border-bottom: 3px solid #1d4ed8;
-    border-radius: 9px; font-weight: 900; font-size: 0.85rem; color: var(--primary-dark); text-align: center; white-space: nowrap;
-  }
+  .out-pill { padding: 8px 10px; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #3b82f6; border-bottom: 3px solid #1d4ed8; border-radius: 9px; font-weight: 900; font-size: 0.85rem; color: var(--primary-dark); text-align: center; white-space: nowrap; }
   .day-totals { display: flex; justify-content: flex-end; font-size: 0.9rem; font-weight: 900; color: var(--primary-dark); padding-top: 7px; }
-
   .toolbar { display: flex; flex-wrap: wrap; gap: 12px; margin: 16px 0; }
-  .btn {
-    background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%);
-    color: #fff; border: 1px solid #1e40af; padding: 10px 18px; border-radius: 10px;
-    font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: var(--emboss-btn);
-  }
+  .btn { background: linear-gradient(180deg, #2563eb 0%, #1d4ed8 100%); color: #fff; border: 1px solid #1e40af; padding: 10px 18px; border-radius: 10px; font-weight: 800; font-size: 0.9rem; cursor: pointer; box-shadow: var(--emboss-btn); }
   .btn:hover { background: var(--primary-hover); }
-  .btn:active { transform: translateY(2px); }
-  .btn-sec {
-    background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%);
-    color: var(--ink); border: 1.5px solid #64748b; padding: 9px 16px; border-radius: 10px;
-    font-weight: 800; font-size: 0.88rem; cursor: pointer; box-shadow: var(--emboss-sec);
-  }
+  .btn-sec { background: linear-gradient(180deg, #ffffff 0%, #e2e8f0 100%); color: var(--ink); border: 1.5px solid #64748b; padding: 9px 16px; border-radius: 10px; font-weight: 800; font-size: 0.88rem; cursor: pointer; box-shadow: var(--emboss-sec); }
   .btn-sec:hover { background: #e2e8f0; }
-  .btn-sec:active { transform: translateY(2px); }
-  .btn-mini {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    color: var(--ink); border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    padding: 6px 10px; border-radius: 8px; font-weight: 900; font-size: 0.84rem; cursor: pointer;
-  }
+  .btn-mini { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); color: var(--ink); border: 1.5px solid #64748b; border-bottom: 3px solid #475569; padding: 6px 10px; border-radius: 8px; font-weight: 900; font-size: 0.84rem; cursor: pointer; }
   .btn-mini:hover { background: #eff6ff; border-color: var(--primary); color: var(--primary-dark); }
-
-  .total-bar {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px;
-    padding: 16px 18px; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-    border: 2px solid #3b82f6; border-bottom: 4px solid #1d4ed8; border-radius: 13px; font-weight: 900;
-  }
-  .total-badge {
-    background: #fff; border: 2px solid #2563eb; border-bottom: 3px solid #1e3a8a;
-    padding: 6px 14px; border-radius: 9px; font-weight: 900; font-size: 1.05rem; color: var(--primary-dark);
-  }
-
+  .total-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 14px; padding: 16px 18px; background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #3b82f6; border-bottom: 4px solid #1d4ed8; border-radius: 13px; font-weight: 900; }
+  .total-badge { background: #fff; border: 2px solid #2563eb; border-bottom: 3px solid #1e3a8a; padding: 6px 14px; border-radius: 9px; font-weight: 900; font-size: 1.05rem; color: var(--primary-dark); }
   .split-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); gap: 22px; }
   .field { margin-bottom: 14px; }
   .field label { display: block; font-size: 0.8rem; font-weight: 800; color: var(--muted); margin-bottom: 6px; }
   .presets { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
-  .preset-btn {
-    background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%);
-    border: 1.5px solid #64748b; border-bottom: 3px solid #475569;
-    color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer;
-  }
+  .preset-btn { background: linear-gradient(180deg, #ffffff 0%, #f1f5f9 100%); border: 1.5px solid #64748b; border-bottom: 3px solid #475569; color: var(--ink); padding: 5px 12px; border-radius: 999px; font-size: 0.8rem; font-weight: 800; cursor: pointer; }
   .preset-btn:hover { background: #dbeafe; border-color: var(--primary); color: var(--primary-dark); }
-  .res-row {
-    display: flex; justify-content: space-between; align-items: center; gap: 10px;
-    padding: 10px 14px; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8;
-    border-radius: 10px; background: #ffffff; margin-bottom: 9px;
-  }
-  .res-row.highlight {
-    background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%);
-    border: 2px solid #3b82f6; border-bottom: 3px solid #1d4ed8; font-weight: 900;
-  }
+  .res-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 10px 14px; border: 1.5px solid #cbd5e1; border-bottom: 3px solid #94a3b8; border-radius: 10px; background: #ffffff; margin-bottom: 9px; }
+  .res-row.highlight { background: linear-gradient(180deg, #eff6ff 0%, #dbeafe 100%); border: 2px solid #3b82f6; border-bottom: 3px solid #1d4ed8; font-weight: 900; }
   .res-label { font-size: 0.88rem; font-weight: 700; color: var(--muted); }
   .res-val { font-size: 0.96rem; font-weight: 900; color: var(--primary-dark); }
   .notice-box { margin-top: 12px; padding: 10px 14px; border-radius: 9px; background: var(--warn-bg); border: 1.5px solid var(--warn-border); color: var(--warn-ink); font-size: 0.88rem; font-weight: 700; display: none; }
-
-  .roof-diagram-card {
-    margin-top: 20px;
-    background: #ffffff;
-    border: 2px solid #60a5fa;
-    border-bottom: 4px solid #2563eb;
-    border-radius: 14px;
-    padding: 16px;
-    box-shadow: inset 0 1px 0 #fff;
-  }
-  .diagram-head {
-    display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
-    gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px solid #e2e8f0;
-  }
+  .roof-diagram-card { margin-top: 20px; background: #ffffff; border: 2px solid #60a5fa; border-bottom: 4px solid #2563eb; border-radius: 14px; padding: 16px; }
+  .diagram-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; padding-bottom: 10px; border-bottom: 1.5px solid #e2e8f0; }
   .diagram-title { font-size: 0.96rem; font-weight: 900; color: var(--ink); display: flex; align-items: center; gap: 8px; }
   .diagram-controls { display: flex; flex-wrap: wrap; gap: 6px; }
-  .diag-pill {
-    background: #f1f5f9; border: 1.5px solid #64748b; border-bottom: 2px solid #475569;
-    color: var(--ink); font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer;
-  }
-  .diag-pill.active {
-    background: var(--primary); border-color: var(--primary-dark); color: #fff;
-  }
-  .svg-stage {
-    width: 100%;
-    background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e2e8f0 100%);
-    border: 1.5px solid #cbd5e1;
-    border-radius: 11px;
-    overflow: hidden;
-  }
-  .svg-stage svg {
-    width: 100%;
-    height: auto;
-    max-height: 360px;
-    display: block;
-  }
-  .diagram-legend {
-    display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px;
-    font-size: 0.8rem; font-weight: 800; color: var(--muted);
-  }
+  .diag-pill { background: #f1f5f9; border: 1.5px solid #64748b; border-bottom: 2px solid #475569; color: var(--ink); font-size: 0.76rem; font-weight: 800; padding: 4px 10px; border-radius: 999px; cursor: pointer; }
+  .diag-pill.active { background: var(--primary); border-color: var(--primary-dark); color: #fff; }
+  .svg-stage { width: 100%; background: radial-gradient(circle at 50% 35%, #f8fafc 0%, #e2e8f0 100%); border: 1.5px solid #cbd5e1; border-radius: 11px; overflow: hidden; }
+  .svg-stage svg { width: 100%; height: auto; max-height: 360px; display: block; }
+  .diagram-legend { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 10px; font-size: 0.8rem; font-weight: 800; color: var(--muted); }
   .leg-item { display: inline-flex; align-items: center; gap: 6px; }
   .leg-swatch { width: 14px; height: 4px; border-radius: 2px; display: inline-block; }
-
-  .site-footer {
-    width: 100%; border-top: 2px solid #94a3b8; background: #ffffff;
-    padding: 24px 0 34px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: 28px;
-  }
+  .site-footer { width: 100%; border-top: 2px solid #94a3b8; background: #ffffff; padding: 26px 0 34px; text-align: center; font-size: 0.88rem; color: var(--muted); margin-top: 28px; }
   .footer-links { margin-top: 10px; display: flex; flex-wrap: wrap; justify-content: center; gap: 14px; }
   .footer-links a { color: var(--ink); text-decoration: none; font-weight: 800; }
   .footer-links a:hover { color: var(--primary); }
-
   @media print {
-    .site-header, .jump-strip, .between-content, .ad-box, .site-footer, .toolbar, .week-nav, .btn-mini, #tool-05, #tool-06 { display: none !important; }
+    .site-header, .hero-banner, .jump-strip, .between-content, .ad-box, .site-footer, .toolbar, .week-nav, .btn-mini, #tool-05, #tool-06 { display: none !important; }
     body { background: #fff; }
     .tool-card { box-shadow: none; border: 1px solid #000; }
   }
@@ -315,10 +133,16 @@
   </div>
 </header>
 
-<section class="page-head">
+<section class="hero-banner">
   <div class="container">
-    <h1 data-t="pageTitle">Colette-Calculator — Page 2 : Feuille Hebdo, Salaire &amp; Toiture</h1>
-    <p data-t="pageSub">3 outils supplémentaires sur la Page 2 avec guides pratiques entre les outils et emplacements publicitaires.</p>
+    <span class="hero-badge" data-t="heroBadge">Outils Avancés • Paie &amp; Charpente</span>
+    <h1 data-t="pageTitle">Colette-Calculator — Feuille Hebdo, Salaire &amp; Toiture</h1>
+    <p data-t="pageSub">Suivez votre semaine complète du lundi au dimanche, estimez vos heures supplémentaires et tracez votre toiture en croupe avec schéma interactif.</p>
+    <div class="hero-stats">
+      <span class="stat-chip" data-t="stat4">📅 Sauvegarde auto par semaine</span>
+      <span class="stat-chip" data-t="stat5">💶 Majoration heures sup (+10% à +50%)</span>
+      <span class="stat-chip" data-t="stat6">📐 Schéma charpente 3D &amp; Plan 2D</span>
+    </div>
   </div>
 </section>
 
@@ -341,38 +165,27 @@
         <span class="tool-status" data-t="liveBadge">Outil Actif</span>
       </div>
       <p class="tool-intro" data-t="t4Desc">Saisissez vos heures du lundi au dimanche, ajoutez des coupures par jour, changez de semaine et imprimez ou copiez le total.</p>
-
       <div class="week-bar">
-        <div>
-          <strong id="weekLabel">Semaine</strong>
-          <span id="weekDates" style="margin-left:8px;color:var(--muted);font-weight:700;font-size:0.84rem;"></span>
-        </div>
+        <div><strong id="weekLabel">Semaine</strong><span id="weekDates" style="margin-left:8px;color:var(--muted);font-weight:700;font-size:0.84rem;"></span></div>
         <div class="week-nav">
           <button type="button" class="btn-sec" id="prevWeekBtn" data-t="btnPrevWeek">← Préc.</button>
           <button type="button" class="btn-sec" id="currWeekBtn" data-t="btnCurrWeek">Actuelle</button>
           <button type="button" class="btn-sec" id="nextWeekBtn" data-t="btnNextWeek">Suiv. →</button>
         </div>
       </div>
-
       <div id="daysContainer"></div>
-
       <div class="toolbar">
         <button type="button" class="btn" id="printWeekBtn" data-t="btnPrint">Version imprimable</button>
         <button type="button" class="btn-sec" id="resetWeekBtn" data-t="btnResetWeek">Reset semaine (0)</button>
       </div>
-
       <div class="total-bar">
-        <div>
-          <strong data-t="lblWeekTotal">TOTAL HEBDOMADAIRE</strong>
-          <span id="activeDaysCount" style="margin-left:8px;font-size:0.84rem;color:var(--muted);"></span>
-        </div>
+        <div><strong data-t="lblWeekTotal">TOTAL HEBDOMADAIRE</strong><span id="activeDaysCount" style="margin-left:8px;font-size:0.84rem;color:var(--muted);"></span></div>
         <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
           <span class="total-badge" id="weekTotalHM">00h 00min</span>
           <span class="total-badge" id="weekTotalDec">0.00 h</span>
           <button type="button" class="btn-mini" id="copyWeekBtn" data-t="btnCopy">Copier</button>
         </div>
       </div>
-
       <div class="tool-meta-grid">
         <div class="meta-box">
           <h3 data-t="lblFeatures">Fonctionnalités</h3>
@@ -389,16 +202,6 @@
       </div>
     </section>
 
-    <article class="between-content">
-      <h3 data-t="c4Title">Suivre sa semaine complète du lundi au dimanche</h3>
-      <p data-t="c4P1">Cochez uniquement les jours travaillés et utilisez le bouton + pour ajouter une coupure du midi sur une journée donnée.</p>
-      <ul class="between-list">
-        <li data-t="c4B1">Chaque semaine est conservée localement dans votre navigateur.</li>
-        <li data-t="c4B2">Cliquez sur Version imprimable pour imprimer uniquement la feuille de pointage.</li>
-      </ul>
-      <div class="example-strip" data-t="c4Ex">Exemple : 5 jours × 07h 30min = 37h 30min (37.50 h) sur la semaine.</div>
-    </article>
-
     <div class="ad-box" aria-label="Advertisement 4">
       <span class="ad-tag" data-t="adLabel">Publicité / Ad Space</span>
       <span class="ad-placeholder-text" data-t="ad4Text">Emplacement publicitaire entre l'outil 04 et l'outil 05 (728×90 / Responsive)</span>
@@ -410,7 +213,6 @@
         <span class="tool-status" data-t="liveBadge">Outil Actif</span>
       </div>
       <p class="tool-intro" data-t="t5Desc">Estimez votre rémunération à partir d'un taux horaire, d'heures normales et d'heures supplémentaires majorées.</p>
-
       <div class="split-grid">
         <div>
           <div class="field"><label for="inRate" data-t="lblRate">Taux horaire (€ / heure)</label><input type="number" id="inRate" step="0.01" min="0" value="0"></div>
@@ -425,7 +227,10 @@
               <button type="button" class="preset-btn" data-ot="50">+50%</button>
             </div>
           </div>
-          <div class="toolbar"><button type="button" class="btn-sec" id="resetPayBtn" data-t="btnReset">Reset (0)</button></div>
+          <div class="toolbar">
+            <button type="button" class="btn-sec" id="demoPayBtn" data-t="btnDemo">Exemple rapide</button>
+            <button type="button" class="btn-sec" id="resetPayBtn" data-t="btnReset">Reset (0)</button>
+          </div>
         </div>
         <div>
           <div class="res-row"><span class="res-label" data-t="rTotalHours">Total heures travaillées</span><span class="res-val" id="outTotalHours">0.00 h (00h 00min)</span></div>
@@ -435,7 +240,6 @@
           <div class="res-row highlight"><span class="res-label" data-t="rGrandTotal">TOTAL ESTIMÉ</span><span class="res-val" id="outGrandTotal">0.00 €</span></div>
         </div>
       </div>
-
       <div class="tool-meta-grid">
         <div class="meta-box">
           <h3 data-t="lblFeatures">Fonctionnalités</h3>
@@ -452,16 +256,6 @@
       </div>
     </section>
 
-    <article class="between-content">
-      <h3 data-t="c5Title">Calculer heures normales et heures supplémentaires</h3>
-      <p data-t="c5P1">Saisissez vos heures en décimal 1/100e (par exemple 35.00 h normales et 4.50 h supplémentaires) puis choisissez votre taux de majoration.</p>
-      <ul class="between-list">
-        <li data-t="c5B1">Le taux majoré est égal au taux horaire × (1 + % majoration / 100).</li>
-        <li data-t="c5B2">Le total additionne automatiquement les heures normales et majorées.</li>
-      </ul>
-      <div class="example-strip" data-t="c5Ex">Exemple : 15,00 €/h × 35 h = 525,00 € + 4 h à +25% (18,75 €/h = 75,00 €) = 600,00 €.</div>
-    </article>
-
     <div class="ad-box" aria-label="Advertisement 5">
       <span class="ad-tag" data-t="adLabel">Publicité / Ad Space</span>
       <span class="ad-placeholder-text" data-t="ad5Text">Emplacement publicitaire entre l'outil 05 et l'outil 06 (728×90 / Responsive)</span>
@@ -473,7 +267,6 @@
         <span class="tool-status" data-t="liveBadge">Outil Actif</span>
       </div>
       <p class="tool-intro" data-t="t6Desc">Calculez le faîtage, les chevrons d'emprunt, l'arêtier, les pentes, les angles de coupe et la surface des 4 versants d'une toiture en croupe.</p>
-
       <div class="split-grid">
         <div>
           <div class="field"><label for="inEmpPan" data-t="lblEmpPan">Emprunt du long pan (m)</label><input type="number" id="inEmpPan" step="0.01" min="0" value="0"></div>
@@ -502,10 +295,7 @@
 
       <div class="roof-diagram-card" aria-label="Schéma dynamique toiture en croupe">
         <div class="diagram-head">
-          <div class="diagram-title">
-            <span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);"></span>
-            <span data-t="diagTitle">Schéma dynamique interactif (Toiture en croupe)</span>
-          </div>
+          <div class="diagram-title"><span style="display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--primary);"></span><span data-t="diagTitle">Schéma dynamique interactif (Toiture en croupe)</span></div>
           <div class="diagram-controls">
             <button type="button" class="diag-pill active" data-view="3d" data-t="diagView3d">Vue 3D Charpente</button>
             <button type="button" class="diag-pill" data-view="plan" data-t="diagViewPlan">Vue en Plan (2D)</button>
@@ -514,31 +304,19 @@
             <button type="button" class="diag-pill" data-focus="chevrons" data-t="diagFocusRafters">Focus Chevrons</button>
           </div>
         </div>
-
         <div class="svg-stage">
           <svg id="hipRoofSvg" viewBox="0 0 760 360" xmlns="http://www.w3.org/2000/svg" role="img" aria-labelledby="svgRoofTitle">
             <title id="svgRoofTitle">Schéma géométrique dynamique d'une toiture en croupe</title>
             <defs>
-              <pattern id="roofGrid" width="24" height="24" patternUnits="userSpaceOnUse">
-                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cbd5e1" stroke-width="0.7" />
-              </pattern>
-              <linearGradient id="slopeMainGrad" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" />
-                <stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.08" />
-              </linearGradient>
-              <linearGradient id="slopeHipGrad" x1="0" y1="0" x2="1" y2="1">
-                <stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" />
-                <stop offset="100%" stop-color="#d97706" stop-opacity="0.08" />
-              </linearGradient>
-              <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-                <path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" />
-              </marker>
+              <pattern id="roofGrid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M 24 0 L 0 0 0 24" fill="none" stroke="#cbd5e1" stroke-width="0.7" /></pattern>
+              <linearGradient id="slopeMainGrad" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#3b82f6" stop-opacity="0.22" /><stop offset="100%" stop-color="#1d4ed8" stop-opacity="0.08" /></linearGradient>
+              <linearGradient id="slopeHipGrad" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#f59e0b" stop-opacity="0.24" /><stop offset="100%" stop-color="#d97706" stop-opacity="0.08" /></linearGradient>
+              <marker id="arrowBlue" viewBox="0 0 10 10" refX="5" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse"><path d="M 0 1 L 10 5 L 0 9 z" fill="#1d4ed8" /></marker>
             </defs>
             <rect width="760" height="360" fill="url(#roofGrid)" />
             <g id="roofSvgLayer"></g>
           </svg>
         </div>
-
         <div class="diagram-legend">
           <span class="leg-item"><span class="leg-swatch" style="background:#dc2626;height:5px;"></span><span data-t="legFaitage">Faîtage</span></span>
           <span class="leg-item"><span class="leg-swatch" style="background:#d97706;height:5px;"></span><span data-t="legAretier">Arêtier (4 arêtes)</span></span>
@@ -564,10 +342,17 @@
       </div>
     </section>
 
-    <div class="ad-box" aria-label="Advertisement 6">
-      <span class="ad-tag" data-t="adLabel">Publicité / Ad Space</span>
-      <span class="ad-placeholder-text" data-t="ad6Text">Emplacement publicitaire après l'outil 06 (728×90 / Responsive)</span>
-    </div>
+    <article class="between-content">
+      <h3 data-t="faqTitle">Questions fréquentes — Feuille Hebdo, Paie &amp; Charpente</h3>
+      <details class="faq-item" open>
+        <summary data-t="faq3Q">Comment calculer la longueur réelle d'un arêtier de toiture en croupe ?</summary>
+        <p data-t="faq3A">On calcule d'abord sa projection horizontale au sol via Pythagore √(emprunt pan² + emprunt croupe²), puis sa longueur réelle en 3D avec la hauteur H : √(projection² + H²).</p>
+      </details>
+      <details class="faq-item">
+        <summary data-t="faq4Q">Mes heures hebdomadaires sont-elles sauvegardées si je ferme la page ?</summary>
+        <p data-t="faq4A">Oui, chaque semaine est automatiquement enregistrée dans le stockage local (localStorage) de votre navigateur.</p>
+      </details>
+    </article>
 
   </div>
 </main>
@@ -599,14 +384,15 @@
     fr: {
       btn: "EN", navHome: "Home (Outils 01–03)", navP1: "← Page 1 (3 Outils)", navP2: "Page 2 (Outils 04–06)", navInfo: "About & Legal",
       fAbout: "About", fContact: "Contact", fTerms: "Terms", fDisclaimer: "Disclaimer",
-      pageTitle: "Colette-Calculator — Page 2 : Feuille Hebdo, Salaire & Toiture",
-      pageSub: "3 outils supplémentaires sur la Page 2 avec guides pratiques entre les outils et emplacements publicitaires.",
+      heroBadge: "Outils Avancés • Paie & Charpente",
+      pageTitle: "Colette-Calculator — Feuille Hebdo, Salaire & Toiture",
+      pageSub: "Suivez votre semaine complète du lundi au dimanche, estimez vos heures supplémentaires et tracez votre toiture en croupe avec schéma interactif.",
+      stat4: "📅 Sauvegarde auto par semaine", stat5: "💶 Majoration heures sup (+10% à +50%)", stat6: "📐 Schéma charpente 3D & Plan 2D",
       jumpLabel: "Accès direct :", jump4: "Feuille Hebdo", jump5: "Heures & Salaire", jump6: "Toiture Croupe",
-      liveBadge: "Outil Actif", btnReset: "Reset (0)", lblFeatures: "Fonctionnalités", lblUse: "Utilisation (Use)",
+      liveBadge: "Outil Actif", btnDemo: "Exemple rapide", btnReset: "Reset (0)", lblFeatures: "Fonctionnalités", lblUse: "Utilisation (Use)",
       adLabel: "Publicité / Ad Space",
       ad4Text: "Emplacement publicitaire entre l'outil 04 et l'outil 05 (728×90 / Responsive)",
       ad5Text: "Emplacement publicitaire entre l'outil 05 et l'outil 06 (728×90 / Responsive)",
-      ad6Text: "Emplacement publicitaire après l'outil 06 (728×90 / Responsive)",
       t4Name: "Feuille de Pointage Hebdomadaire",
       t4Desc: "Saisissez vos heures du lundi au dimanche, ajoutez des coupures par jour, changez de semaine et imprimez ou copiez le total.",
       btnPrevWeek: "← Préc.", btnCurrWeek: "Actuelle", btnNextWeek: "Suiv. →",
@@ -619,11 +405,6 @@
       t4F2: "Ajout de plusieurs plages (+) par journée et navigation par semaine.",
       t4F3: "Sauvegarde locale dans le navigateur, copie et vue imprimable.",
       t4U1: "Conçu pour suivre les heures d'une semaine complète, préparer un relevé d'heures ou vérifier un total hebdomadaire en centièmes.",
-      c4Title: "Suivre sa semaine complète du lundi au dimanche",
-      c4P1: "Cochez uniquement les jours travaillés et utilisez le bouton + pour ajouter une coupure du midi sur une journée donnée.",
-      c4B1: "Chaque semaine est conservée localement dans votre navigateur.",
-      c4B2: "Cliquez sur Version imprimable pour imprimer uniquement la feuille de pointage.",
-      c4Ex: "Exemple : 5 jours × 07h 30min = 37h 30min (37.50 h) sur la semaine.",
       t5Name: "Calculateur Heures de Travail & Salaire",
       t5Desc: "Estimez votre rémunération à partir d'un taux horaire, d'heures normales et d'heures supplémentaires majorées.",
       lblRate: "Taux horaire (€ / heure)", lblReg: "Heures normales (décimal 1/100e)",
@@ -634,11 +415,6 @@
       t5F2: "Boutons rapides de majoration (+10%, +25%, +50%) ou saisie libre.",
       t5F3: "Affichage détaillé du taux majoré et du total estimé.",
       t5U1: "Pratique pour estimer une paie, vérifier un décompte d'heures supplémentaires ou chiffrer une prestation horaire.",
-      c5Title: "Calculer heures normales et heures supplémentaires",
-      c5P1: "Saisissez vos heures en décimal 1/100e (par exemple 35.00 h normales et 4.50 h supplémentaires) puis choisissez votre taux de majoration.",
-      c5B1: "Le taux majoré est égal au taux horaire × (1 + % majoration / 100).",
-      c5B2: "Le total additionne automatiquement les heures normales et majorées.",
-      c5Ex: "Exemple : 15,00 €/h × 35 h = 525,00 € + 4 h à +25% (18,75 €/h = 75,00 €) = 600,00 €.",
       t6Name: "Calculateur Charpente : Toiture en Croupe",
       t6Desc: "Calculez le faîtage, les chevrons d'emprunt, l'arêtier, les pentes, les angles de coupe et la surface des 4 versants d'une toiture en croupe.",
       lblEmpPan: "Emprunt du long pan (m)", lblEmpCroupe: "Emprunt de la croupe (m)",
@@ -655,24 +431,30 @@
       legFaitage: "Faîtage", legAretier: "Arêtier (4 arêtes)", legChevPan: "Chevron d'emprunt (pan)",
       legChevCroupe: "Chevron d'emprunt (croupe)", legHauteur: "Hauteur H",
       svgPlaceholder: "Saisissez des dimensions (ou cliquez sur Exemple) pour animer le schéma.",
-      svgFaitage: "Faîtage", svgEgout: "Égout", svgLargeur: "Largeur", svgAretier: "Arêtier",
+      svgFaitage: "Faîtage", svgEgout: "Égout", svgAretier: "Arêtier",
       svgPlanHip: "Proj. arêtier", svgChevPan: "Chev. pan", svgChevCroupe: "Chev. croupe",
       t6F1: "Calcul instantané du faîtage, des chevrons et de l'arêtier réel.",
       t6F2: "Pentes en degrés et pourcentage plus angles d'aplomb et de pied.",
       t6F3: "Schéma SVG interactif (Vue 3D / Vue en plan) mis à jour en direct.",
-      t6U1: "Destiné aux charpentiers, artisans et bricoleurs pour préparer un tracé, vérifier des longueurs de pièces ou estimer une surface de couverture."
+      t6U1: "Destiné aux charpentiers, artisans et bricoleurs pour préparer un tracé, vérifier des longueurs de pièces ou estimer une surface de couverture.",
+      faqTitle: "Questions fréquentes — Feuille Hebdo, Paie & Charpente",
+      faq3Q: "Comment calculer la longueur réelle d'un arêtier de toiture en croupe ?",
+      faq3A: "On calcule d'abord sa projection horizontale au sol via Pythagore √(emprunt pan² + emprunt croupe²), puis sa longueur réelle en 3D avec la hauteur H : √(projection² + H²).",
+      faq4Q: "Mes heures hebdomadaires sont-elles sauvegardées si je ferme la page ?",
+      faq4A: "Oui, chaque semaine est automatiquement enregistrée dans le stockage local (localStorage) de votre navigateur."
     },
     en: {
       btn: "FR", navHome: "Home (Tools 01–03)", navP1: "← Page 1 (3 Tools)", navP2: "Page 2 (Tools 04–06)", navInfo: "About & Legal",
       fAbout: "About", fContact: "Contact", fTerms: "Terms", fDisclaimer: "Disclaimer",
-      pageTitle: "Colette-Calculator — Page 2: Weekly, Pay & Hip Roof",
-      pageSub: "3 more tools on Page 2 with guides between tools and ad spaces.",
+      heroBadge: "Advanced Tools • Payroll & Framing",
+      pageTitle: "Colette-Calculator — Weekly Sheet, Pay & Hip Roof",
+      pageSub: "Track Monday–Sunday hours, estimate overtime pay, and model hip roof framing geometry with an interactive live SVG diagram.",
+      stat4: "📅 Auto-saved per week", stat5: "💶 Overtime rates (+10% to +50%)", stat6: "📐 Live 3D & 2D Roof Diagram",
       jumpLabel: "Quick jump:", jump4: "Weekly Sheet", jump5: "Hours & Pay", jump6: "Hip Roof",
-      liveBadge: "Active Tool", btnReset: "Reset (0)", lblFeatures: "Features", lblUse: "Use",
+      liveBadge: "Active Tool", btnDemo: "Load Sample", btnReset: "Reset (0)", lblFeatures: "Features", lblUse: "Use",
       adLabel: "Advertisement / Ad Space",
       ad4Text: "Visible ad slot between Tool 04 and Tool 05 (728×90 / Responsive)",
       ad5Text: "Visible ad slot between Tool 05 and Tool 06 (728×90 / Responsive)",
-      ad6Text: "Visible ad slot below Tool 06 (728×90 / Responsive)",
       t4Name: "Weekly Timesheet Calculator",
       t4Desc: "Enter hours from Monday to Sunday, add split slots per day, switch weeks, and print or copy your total.",
       btnPrevWeek: "← Prev.", btnCurrWeek: "Current", btnNextWeek: "Next →",
@@ -685,11 +467,6 @@
       t4F2: "Add multiple slots (+) per day and navigate between weeks.",
       t4F3: "Local browser persistence, copy button, and printable view.",
       t4U1: "Built to track a full week's hours, prepare a timesheet summary, or verify weekly totals in hundredths.",
-      c4Title: "Tracking a Full Week From Monday to Sunday",
-      c4P1: "Keep worked days checked and click + to add a lunch break or split shift on any day.",
-      c4B1: "Each week is saved locally in your browser.",
-      c4B2: "Click Printable view to print just the timesheet card.",
-      c4Ex: "Example: 5 days × 07h 30min = 37h 30min (37.50 h) for the week.",
       t5Name: "Working Hours & Pay Calculator",
       t5Desc: "Estimate pay from an hourly rate, regular hours, and overtime hours with a percentage bonus.",
       lblRate: "Hourly rate (€ / hour)", lblReg: "Regular hours (decimal 1/100e)",
@@ -700,11 +477,6 @@
       t5F2: "Quick bonus presets (+10%, +25%, +50%) or custom percentage input.",
       t5F3: "Clear breakdown of overtime rate and estimated total.",
       t5U1: "Helpful for estimating paychecks, checking overtime math, or pricing hourly work.",
-      c5Title: "Calculating Regular & Overtime Pay",
-      c5P1: "Enter decimal 1/100e hours (for example 35.00 regular and 4.50 overtime) and set your overtime markup.",
-      c5B1: "Overtime rate equals hourly rate × (1 + overtime % / 100).",
-      c5B2: "Total combines regular pay and overtime pay automatically.",
-      c5Ex: "Example: €15.00/h × 35 h = €525.00 + 4 h at +25% (€18.75/h = €75.00) = €600.00.",
       t6Name: "Framing Calculator: Hip Roof",
       t6Desc: "Calculate ridge length, common rafters, hip projection and true hip length, pitches, cut angles, and 4-slope surface area.",
       lblEmpPan: "Main slope run / emprunt (m)", lblEmpCroupe: "Hip end run / emprunt (m)",
@@ -721,12 +493,17 @@
       legFaitage: "Ridge", legAretier: "Hip rafter (4 hips)", legChevPan: "Main common rafter",
       legChevCroupe: "Hip-end common rafter", legHauteur: "Crown height H",
       svgPlaceholder: "Enter roof dimensions (or click Sample) to animate the live framing diagram.",
-      svgFaitage: "Ridge", svgEgout: "Eave", svgLargeur: "Span", svgAretier: "Hip",
+      svgFaitage: "Ridge", svgEgout: "Eave", svgAretier: "Hip",
       svgPlanHip: "Hip run", svgChevPan: "Main rafter", svgChevCroupe: "Hip rafter",
       t6F1: "Instant ridge, common rafter, and true hip rafter calculations.",
       t6F2: "Pitches in degrees and percent plus plumb and seat cut angles.",
       t6F3: "Interactive SVG diagram (3D / Plan view) updated live as you type.",
-      t6U1: "Made for framers, builders, and DIYers checking roof geometry, rafter lengths, or covering area."
+      t6U1: "Made for framers, builders, and DIYers checking roof geometry, rafter lengths, or covering area.",
+      faqTitle: "Frequently Asked Questions — Weekly Sheet, Pay & Framing",
+      faq3Q: "How is true hip rafter length calculated?",
+      faq3A: "First we compute horizontal hip run via Pythagoras √(main run² + hip run²), then true 3D hip length using crown height H: √(hip run² + H²).",
+      faq4Q: "Are my weekly hours saved if I close the browser?",
+      faq4A: "Yes, each week is automatically persisted in your browser's localStorage."
     }
   };
 
@@ -784,328 +561,4 @@
       const box = document.createElement("div"); box.className = "day-box" + (day.active ? "" : " off");
       const title = document.createElement("div"); title.className = "day-title";
       const chk = document.createElement("input"); chk.type = "checkbox"; chk.checked = !!day.active;
-      chk.addEventListener("change", () => { const cur = loadWeek(mon); cur[di].active = chk.checked; saveWeek(mon, cur); box.classList.toggle("off", !chk.checked); updateWeekTotals(cur); });
-      const sp = document.createElement("span"); sp.innerHTML = `${d.days[di]} <small style="color:var(--muted);font-weight:700;">${fmtShort(dateObj)}</small>`;
-      title.append(chk, sp);
-
-      const col = document.createElement("div"); col.className = "slots-col";
-      day.slots.forEach((sl, si) => {
-        const r = document.createElement("div"); r.className = "slot-row";
-        const i1 = document.createElement("input"); i1.type = "time"; i1.value = sl.start;
-        i1.addEventListener("input", () => { const cur = loadWeek(mon); cur[di].slots[si].start = i1.value; saveWeek(mon, cur); updateWeekTotals(cur); });
-        const i2 = document.createElement("input"); i2.type = "time"; i2.value = sl.end;
-        i2.addEventListener("input", () => { const cur = loadWeek(mon); cur[di].slots[si].end = i2.value; saveWeek(mon, cur); updateWeekTotals(cur); });
-        const p1 = document.createElement("div"); p1.className = "out-pill"; p1.id = `w-dur-${di}-${si}`;
-        const p2 = document.createElement("div"); p2.className = "out-pill"; p2.id = `w-dec-${di}-${si}`;
-        const btn = document.createElement("button"); btn.type = "button"; btn.className = "btn-mini";
-        if (si === 0) { btn.textContent = "+"; btn.addEventListener("click", () => { const cur = loadWeek(mon); cur[di].slots.push({ start: "00:00", end: "00:00" }); saveWeek(mon, cur); buildWeekDOM(); }); }
-        else { btn.textContent = "×"; btn.addEventListener("click", () => { const cur = loadWeek(mon); if (cur[di].slots.length > 1) { cur[di].slots.splice(si, 1); saveWeek(mon, cur); buildWeekDOM(); } }); }
-        r.append(i1, i2, p1, p2, btn); col.appendChild(r);
-      });
-
-      const tot = document.createElement("div"); tot.className = "day-totals"; tot.id = `w-daytot-${di}`;
-      box.append(title, col, tot); wrap.appendChild(box);
-    });
-    updateWeekTotals(data);
-  }
-
-  function calcPay() {
-    const rate = Math.max(0, parseFloat(document.getElementById("inRate").value) || 0);
-    const reg = Math.max(0, parseFloat(document.getElementById("inRegHours").value) || 0);
-    const ot = Math.max(0, parseFloat(document.getElementById("inOtHours").value) || 0);
-    const pct = Math.max(0, parseFloat(document.getElementById("inOtPct").value) || 0);
-    const totH = reg + ot;
-    const basePay = rate * reg;
-    const otRate = rate * (1 + pct / 100);
-    const otPay = otRate * ot;
-    const grand = basePay + otPay;
-
-    document.getElementById("outTotalHours").textContent = `${totH.toFixed(2)} h (${fmtHM(Math.round(totH * 60))})`;
-    document.getElementById("outBasePay").textContent = `${basePay.toFixed(2)} €`;
-    document.getElementById("outOtRate").textContent = `${otRate.toFixed(2)} € / h`;
-    document.getElementById("outOtPay").textContent = `${otPay.toFixed(2)} €`;
-    document.getElementById("outGrandTotal").textContent = `${grand.toFixed(2)} €`;
-  }
-
-  function renderRoofSVG(m) {
-    const layer = document.getElementById("roofSvgLayer");
-    if (!layer) return;
-    const d = dict[lang];
-
-    const hasInput = m.empPan > 0 || m.empCroupe > 0 || m.egout > 0 || m.H > 0;
-    const empPan = hasInput ? Math.max(m.empPan, 0.5) : 4.0;
-    const empCroupe = hasInput ? Math.max(m.empCroupe, 0.5) : 5.0;
-    const egout = hasInput ? Math.max(m.egout, 2 * empCroupe) : 12.0;
-    const H = hasInput ? Math.max(m.H, 0.2) : 3.0;
-    const spanW = 2 * empPan;
-    const opacityDim = hasInput ? "1" : "0.62";
-
-    const opHip = diagFocus === "all" || diagFocus === "aretier" ? "1" : "0.24";
-    const opRaf = diagFocus === "all" || diagFocus === "chevrons" ? "1" : "0.24";
-    const opMain = diagFocus === "all" ? "1" : "0.45";
-
-    const pill = (x, y, text, bg, border, ink) => {
-      const w = Math.max(66, text.length * 6.8 + 16);
-      return `<g transform="translate(${x.toFixed(1)},${y.toFixed(1)})">
-        <rect x="${(-w / 2).toFixed(1)}" y="-12" width="${w.toFixed(1)}" height="23" rx="6" fill="${bg}" stroke="${border}" stroke-width="1.6"/>
-        <text x="0" y="3" text-anchor="middle" font-family="system-ui,sans-serif" font-size="11.5" font-weight="800" fill="${ink}">${text}</text>
-      </g>`;
-    };
-
-    if (diagView === "plan") {
-      const maxW = 540, maxH = 225;
-      const scale = Math.min(maxW / Math.max(egout, 1), maxH / Math.max(spanW, 1));
-      const L = egout * scale;
-      const W = spanW * scale;
-      const eC = empCroupe * scale;
-      const cx = 380, cy = 180;
-      const x0 = cx - L / 2, x1 = cx + L / 2;
-      const y0 = cy - W / 2, y1 = cy + W / 2;
-      const rx0 = x0 + eC, rx1 = x1 - eC;
-
-      layer.innerHTML = `<g opacity="${opacityDim}">
-        <polygon points="${x0},${y0} ${x1},${y0} ${rx1},${cy} ${rx0},${cy}" fill="url(#slopeMainGrad)" stroke="#475569" stroke-width="2"/>
-        <polygon points="${x0},${y1} ${x1},${y1} ${rx1},${cy} ${rx0},${cy}" fill="url(#slopeMainGrad)" stroke="#475569" stroke-width="2"/>
-        <polygon points="${x0},${y0} ${rx0},${cy} ${x0},${y1}" fill="url(#slopeHipGrad)" stroke="#475569" stroke-width="2"/>
-        <polygon points="${x1},${y0} ${rx1},${cy} ${x1},${y1}" fill="url(#slopeHipGrad)" stroke="#475569" stroke-width="2"/>
-
-        <g opacity="${opHip}">
-          <line x1="${x0}" y1="${y0}" x2="${rx0}" y2="${cy}" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
-          <line x1="${x0}" y1="${y1}" x2="${rx0}" y2="${cy}" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
-          <line x1="${x1}" y1="${y0}" x2="${rx1}" y2="${cy}" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
-          <line x1="${x1}" y1="${y1}" x2="${rx1}" y2="${cy}" stroke="#d97706" stroke-width="4" stroke-linecap="round"/>
-          ${pill((x0 + rx0) / 2 - 12, (y0 + cy) / 2 - 14, `${d.svgPlanHip}: ${m.aretierPlan.toFixed(2)} m`, "#fef3c7", "#d97706", "#92400e")}
-        </g>
-
-        <g opacity="${opRaf}">
-          <line x1="${cx}" y1="${cy}" x2="${cx}" y2="${y1}" stroke="#2563eb" stroke-width="3.5" stroke-dasharray="6,4"/>
-          <line x1="${rx1}" y1="${cy}" x2="${x1}" y2="${cy}" stroke="#059669" stroke-width="3.5" stroke-dasharray="6,4"/>
-          ${pill(cx, (cy + y1) / 2 + 4, `emp. pan: ${m.empPan.toFixed(2)} m`, "#dbeafe", "#2563eb", "#1e3a8a")}
-          ${pill((rx1 + x1) / 2, cy - 16, `emp. croupe: ${m.empCroupe.toFixed(2)} m`, "#d1fae5", "#059669", "#065f46")}
-        </g>
-
-        <g opacity="${opMain}">
-          <line x1="${rx0}" y1="${cy}" x2="${rx1}" y2="${cy}" stroke="#dc2626" stroke-width="5" stroke-linecap="round"/>
-          <circle cx="${rx0}" cy="${cy}" r="4.5" fill="#dc2626"/>
-          <circle cx="${rx1}" cy="${cy}" r="4.5" fill="#dc2626"/>
-          ${pill(cx, cy - 22, `${d.svgFaitage}: ${m.faitage.toFixed(2)} m`, "#fee2e2", "#dc2626", "#991b1b")}
-        </g>
-
-        <line x1="${x0}" y1="${y1 + 22}" x2="${x1}" y2="${y1 + 22}" stroke="#1d4ed8" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-        ${pill(cx, y1 + 22, `${d.svgEgout}: ${m.egout.toFixed(2)} m`, "#ffffff", "#3b82f6", "#1e3a8a")}
-
-        <line x1="${x0 - 24}" y1="${y0}" x2="${x0 - 24}" y2="${y1}" stroke="#1d4ed8" stroke-width="1.6" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-        ${pill(x0 - 24, cy, `${(2 * m.empPan).toFixed(2)} m`, "#ffffff", "#3b82f6", "#1e3a8a")}
-      </g>${!hasInput ? pill(380, 340, d.svgPlaceholder, "#fef9c3", "#eab308", "#713f12") : ""}`;
-      return;
-    }
-
-    const targetL = 370, targetW = 190, targetH = 125;
-    const sL = targetL / Math.max(egout, 1);
-    const sW = targetW / Math.max(spanW, 1);
-    const sH = targetH / Math.max(H, 0.5);
-    const sc = Math.min(sL, sW * 1.45, sH * 1.6);
-
-    const Lpx = Math.min(410, Math.max(150, egout * sc));
-    const Wpx = Math.min(200, Math.max(85, spanW * sc));
-    const eCpx = Math.min(Lpx / 2, Math.max(0, empCroupe * sc));
-    const Hpx = Math.min(135, Math.max(24, H * sc));
-
-    const ox = 155, oy = 248;
-    const proj = (x, y, z) => ({
-      x: ox + x + y * 0.55,
-      y: oy + y * 0.34 - z
-    });
-
-    const FL = proj(0, Wpx, 0);
-    const FR = proj(Lpx, Wpx, 0);
-    const BL = proj(0, 0, 0);
-    const BR = proj(Lpx, 0, 0);
-    const RL = proj(eCpx, Wpx / 2, Hpx);
-    const RR = proj(Lpx - eCpx, Wpx / 2, Hpx);
-    const RLBase = proj(eCpx, Wpx / 2, 0);
-
-    const frontMidBase = proj(Lpx / 2, Wpx, 0);
-    const frontMidTop = proj(Lpx / 2, Wpx / 2, Hpx);
-    const rightMidBase = proj(Lpx, Wpx / 2, 0);
-
-    layer.innerHTML = `<g opacity="${opacityDim}">
-      <polygon points="${BL.x},${BL.y} ${BR.x},${BR.y} ${FR.x},${FR.y} ${FL.x},${FL.y}" fill="#94a3b8" fill-opacity="0.14" stroke="#64748b" stroke-width="1.8" stroke-dasharray="5,4"/>
-
-      <polygon points="${BL.x},${BL.y} ${BR.x},${BR.y} ${RR.x},${RR.y} ${RL.x},${RL.y}" fill="url(#slopeMainGrad)" stroke="#64748b" stroke-width="1.2"/>
-      <polygon points="${FL.x},${FL.y} ${FR.x},${FR.y} ${RR.x},${RR.y} ${RL.x},${RL.y}" fill="url(#slopeMainGrad)" stroke="#334155" stroke-width="2"/>
-      <polygon points="${BL.x},${BL.y} ${FL.x},${FL.y} ${RL.x},${RL.y}" fill="url(#slopeHipGrad)" stroke="#334155" stroke-width="2"/>
-      <polygon points="${BR.x},${BR.y} ${FR.x},${FR.y} ${RR.x},${RR.y}" fill="url(#slopeHipGrad)" stroke="#334155" stroke-width="2"/>
-
-      <line x1="${RL.x}" y1="${RL.y}" x2="${RLBase.x}" y2="${RLBase.y}" stroke="#7c3aed" stroke-width="2.4" stroke-dasharray="4,3"/>
-      <line x1="${RLBase.x}" y1="${RLBase.y}" x2="${FL.x}" y2="${FL.y}" stroke="#94a3b8" stroke-width="1.4" stroke-dasharray="3,3"/>
-      ${pill(RL.x - 42, (RL.y + RLBase.y) / 2, `H = ${m.H.toFixed(2)} m`, "#f3e8ff", "#7c3aed", "#5b21b6")}
-
-      <g opacity="${opRaf}">
-        <line x1="${frontMidBase.x}" y1="${frontMidBase.y}" x2="${frontMidTop.x}" y2="${frontMidTop.y}" stroke="#2563eb" stroke-width="3.6" stroke-linecap="round"/>
-        <line x1="${rightMidBase.x}" y1="${rightMidBase.y}" x2="${RR.x}" y2="${RR.y}" stroke="#059669" stroke-width="3.6" stroke-linecap="round"/>
-        ${pill((frontMidBase.x + frontMidTop.x) / 2 - 18, (frontMidBase.y + frontMidTop.y) / 2 + 8, `${d.svgChevPan}: ${m.chevPan.toFixed(2)} m`, "#dbeafe", "#2563eb", "#1e3a8a")}
-        ${pill(rightMidBase.x + 62, (rightMidBase.y + RR.y) / 2, `${d.svgChevCroupe}: ${m.chevCroupe.toFixed(2)} m`, "#d1fae5", "#059669", "#065f46")}
-      </g>
-
-      <g opacity="${opHip}">
-        <line x1="${BL.x}" y1="${BL.y}" x2="${RL.x}" y2="${RL.y}" stroke="#d97706" stroke-width="3.2" stroke-dasharray="5,3"/>
-        <line x1="${BR.x}" y1="${BR.y}" x2="${RR.x}" y2="${RR.y}" stroke="#d97706" stroke-width="3.6"/>
-        <line x1="${FL.x}" y1="${FL.y}" x2="${RL.x}" y2="${RL.y}" stroke="#d97706" stroke-width="4.4" stroke-linecap="round"/>
-        <line x1="${FR.x}" y1="${FR.y}" x2="${RR.x}" y2="${RR.y}" stroke="#d97706" stroke-width="4.4" stroke-linecap="round"/>
-        ${pill((FL.x + RL.x) / 2 - 48, (FL.y + RL.y) / 2 - 6, `${d.svgAretier}: ${m.aretierReel.toFixed(2)} m`, "#fef3c7", "#d97706", "#92400e")}
-      </g>
-
-      <g opacity="${opMain}">
-        <line x1="${RL.x}" y1="${RL.y}" x2="${RR.x}" y2="${RR.y}" stroke="#dc2626" stroke-width="5.5" stroke-linecap="round"/>
-        <circle cx="${RL.x}" cy="${RL.y}" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-        <circle cx="${RR.x}" cy="${RR.y}" r="5" fill="#dc2626" stroke="#fff" stroke-width="1.5"/>
-        ${pill((RL.x + RR.x) / 2, RL.y - 22, `${d.svgFaitage}: ${m.faitage.toFixed(2)} m`, "#fee2e2", "#dc2626", "#991b1b")}
-      </g>
-
-      <line x1="${FL.x}" y1="${FL.y + 22}" x2="${FR.x}" y2="${FR.y + 22}" stroke="#1d4ed8" stroke-width="1.8" marker-start="url(#arrowBlue)" marker-end="url(#arrowBlue)"/>
-      ${pill((FL.x + FR.x) / 2, FL.y + 22, `${d.svgEgout}: ${m.egout.toFixed(2)} m`, "#ffffff", "#3b82f6", "#1e3a8a")}
-
-      ${pill(630, 32, `Pan: ${m.pentePanDeg.toFixed(1)}° | Croupe: ${m.penteCroupeDeg.toFixed(1)}°`, "#eff6ff", "#60a5fa", "#103c8c")}
-    </g>${!hasInput ? pill(380, 342, d.svgPlaceholder, "#fef9c3", "#eab308", "#713f12") : ""}`;
-  }
-
-  function calcRoof() {
-    const empPan = Math.max(0, parseFloat(document.getElementById("inEmpPan").value) || 0);
-    const empCroupe = Math.max(0, parseFloat(document.getElementById("inEmpCroupe").value) || 0);
-    const egout = Math.max(0, parseFloat(document.getElementById("inEgout").value) || 0);
-    const H = Math.max(0, parseFloat(document.getElementById("inHaut").value) || 0);
-
-    const notice = document.getElementById("roofNotice");
-    let faitage = 0;
-    if (egout > 0 && egout <= 2 * empCroupe) {
-      faitage = 0;
-      notice.textContent = dict[lang].ridgeShortMsg;
-      notice.style.display = "block";
-    } else {
-      faitage = Math.max(0, egout - 2 * empCroupe);
-      notice.style.display = "none";
-    }
-
-    const chevPan = Math.hypot(empPan, H);
-    const chevCroupe = Math.hypot(empCroupe, H);
-    const aretierPlan = Math.hypot(empPan, empCroupe);
-    const aretierReel = Math.hypot(aretierPlan, H);
-
-    const pentePanRad = empPan > 0 ? Math.atan2(H, empPan) : 0;
-    const pentePanDeg = pentePanRad * (180 / Math.PI);
-    const pentePanPct = empPan > 0 ? (H / empPan) * 100 : 0;
-
-    const penteCroupeRad = empCroupe > 0 ? Math.atan2(H, empCroupe) : 0;
-    const penteCroupeDeg = penteCroupeRad * (180 / Math.PI);
-    const penteCroupePct = empCroupe > 0 ? (H / empCroupe) * 100 : 0;
-
-    const coupePiedDeg = aretierPlan > 0 ? Math.atan2(H, aretierPlan) * (180 / Math.PI) : 0;
-    const coupeAplombDeg = aretierPlan > 0 ? 90 - coupePiedDeg : 0;
-
-    const surfLongPans = 2 * (((egout + faitage) / 2) * chevPan);
-    const surfCroupes = 2 * (((2 * empPan) * chevCroupe) / 2);
-    const surfaceTotale = surfLongPans + surfCroupes;
-
-    document.getElementById("outFaitage").textContent = `${faitage.toFixed(2)} m`;
-    document.getElementById("outChevPan").textContent = `${chevPan.toFixed(2)} m`;
-    document.getElementById("outChevCroupe").textContent = `${chevCroupe.toFixed(2)} m`;
-    document.getElementById("outAretierPlan").textContent = `${aretierPlan.toFixed(2)} m`;
-    document.getElementById("outAretierReel").textContent = `${aretierReel.toFixed(2)} m`;
-    document.getElementById("outPentePan").textContent = `${pentePanDeg.toFixed(2)}° (${pentePanPct.toFixed(1)} %)`;
-    document.getElementById("outPenteCroupe").textContent = `${penteCroupeDeg.toFixed(2)}° (${penteCroupePct.toFixed(1)} %)`;
-    document.getElementById("outCoupeAplomb").textContent = `${coupeAplombDeg.toFixed(2)}°`;
-    document.getElementById("outCoupePied").textContent = `${coupePiedDeg.toFixed(2)}°`;
-    document.getElementById("outSurface").textContent = `${surfaceTotale.toFixed(2)} m²`;
-
-    renderRoofSVG({
-      empPan, empCroupe, egout, H, faitage,
-      chevPan, chevCroupe, aretierPlan, aretierReel,
-      pentePanDeg, penteCroupeDeg
-    });
-  }
-
-  function applyLang() {
-    document.documentElement.lang = lang; const d = dict[lang];
-    document.getElementById("langBtn").textContent = d.btn;
-    document.querySelectorAll("[data-t]").forEach(el => { const k = el.getAttribute("data-t"); if (d[k]) el.textContent = d[k]; });
-    buildWeekDOM();
-    calcPay();
-    calcRoof();
-  }
-
-  window.toggleLang = function () { lang = lang === "fr" ? "en" : "fr"; try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} applyLang(); };
-
-  document.addEventListener("DOMContentLoaded", function () {
-    try { const s = localStorage.getItem(LANG_KEY); if (s === "en" || s === "fr") lang = s; } catch (e) {}
-
-    document.getElementById("prevWeekBtn").addEventListener("click", () => { weekOffset--; buildWeekDOM(); });
-    document.getElementById("currWeekBtn").addEventListener("click", () => { weekOffset = 0; buildWeekDOM(); });
-    document.getElementById("nextWeekBtn").addEventListener("click", () => { weekOffset++; buildWeekDOM(); });
-    document.getElementById("printWeekBtn").addEventListener("click", () => { window.print(); });
-    document.getElementById("resetWeekBtn").addEventListener("click", () => {
-      if (window.confirm(dict[lang].confirmResetMsg)) {
-        const mon = getMondayOfWeek(weekOffset);
-        saveWeek(mon, defaultWeek());
-        buildWeekDOM();
-      }
-    });
-    document.getElementById("copyWeekBtn").addEventListener("click", function () {
-      const btn = this, d = dict[lang];
-      const txt = `${document.getElementById("weekTotalHM").textContent} (${document.getElementById("weekTotalDec").textContent})`;
-      if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(txt).catch(() => {});
-      btn.textContent = d.btnCopied; setTimeout(() => { btn.textContent = d.btnCopy; }, 1500);
-    });
-
-    ["inRate", "inRegHours", "inOtHours", "inOtPct"].forEach(id => {
-      document.getElementById(id).addEventListener("input", function () { clampNonNeg(this); calcPay(); });
-    });
-    document.querySelectorAll(".preset-btn[data-ot]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.getElementById("inOtPct").value = btn.getAttribute("data-ot");
-        calcPay();
-      });
-    });
-    document.getElementById("resetPayBtn").addEventListener("click", () => {
-      ["inRate", "inRegHours", "inOtHours", "inOtPct"].forEach(id => { document.getElementById(id).value = "0"; });
-      calcPay();
-    });
-
-    ["inEmpPan", "inEmpCroupe", "inEgout", "inHaut"].forEach(id => {
-      document.getElementById(id).addEventListener("input", function () { clampNonNeg(this); calcRoof(); });
-    });
-    document.getElementById("demoRoofBtn").addEventListener("click", () => {
-      document.getElementById("inEmpPan").value = "4";
-      document.getElementById("inEmpCroupe").value = "5";
-      document.getElementById("inEgout").value = "12";
-      document.getElementById("inHaut").value = "3";
-      calcRoof();
-    });
-    document.getElementById("resetRoofBtn").addEventListener("click", () => {
-      ["inEmpPan", "inEmpCroupe", "inEgout", "inHaut"].forEach(id => { document.getElementById(id).value = "0"; });
-      calcRoof();
-    });
-
-    document.querySelectorAll(".diag-pill[data-view]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".diag-pill[data-view]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        diagView = btn.getAttribute("data-view");
-        calcRoof();
-      });
-    });
-    document.querySelectorAll(".diag-pill[data-focus]").forEach(btn => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".diag-pill[data-focus]").forEach(b => b.classList.remove("active"));
-        btn.classList.add("active");
-        diagFocus = btn.getAttribute("data-focus");
-        calcRoof();
-      });
-    });
-
-    applyLang();
-  });
-})();
-</script>
-</body>
-</html>
+      chk.addEventListener("change", () => { const cur = loadWeek(mon); cur[di].active = chk.checked; saveWeek(mon, cur); box.
