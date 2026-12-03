@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Colette-Calculator | About, Contact, Terms &amp; Disclaimer</title>
-<meta name="description" content="About Colette-Calculator, contact details, terms of use, and disclaimer.">
+<title>Colette-Calculator | About, Contact, Privacy, Terms &amp; Disclaimer</title>
+<meta name="description" content="About Colette-Calculator, contact details, privacy policy, terms of use, and disclaimer.">
 <style>
   *, *::before, *::after { box-sizing: border-box; }
   body {
@@ -60,12 +60,12 @@
   }
 
   .sw-btn {
-    padding: 8px 16px;
+    padding: 8px 15px;
     border-radius: 8px;
     background: #ffffff;
     border: 2px solid #475569;
     color: #0f172a;
-    font-size: 0.88rem;
+    font-size: 0.86rem;
     font-weight: 800;
     cursor: pointer;
   }
@@ -75,7 +75,7 @@
     color: #ffffff;
   }
 
-  main.container { flex: 1; padding-top: 24px; padding-bottom: 36px; }
+  main.container { flex: 1; padding-top: 24px; padding-bottom: 36px; display: flex; flex-direction: column; gap: 20px; }
   .info-card {
     display: none;
     background: #ffffff;
@@ -85,6 +85,17 @@
     padding: 24px;
   }
   .info-card.is-visible { display: block; }
+  .info-card h1, .info-card h2 { margin-top: 0; }
+  .info-card ul { padding-left: 20px; }
+  .info-card li { margin-bottom: 8px; }
+  .email-box {
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 10px;
+    padding: 12px 16px;
+    margin-bottom: 16px;
+    font-size: 0.94rem;
+  }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; }
   .field input, .field textarea {
@@ -134,6 +145,7 @@
       <span style="font-weight:900; font-size:0.85rem; color:#0f172a; text-transform:uppercase;" data-i="swLabel">Switcher Bar:</span>
       <button type="button" class="sw-btn active" data-sec="about" data-i="tabAbout" onclick="selectSection('about')">About</button>
       <button type="button" class="sw-btn" data-sec="contact" data-i="tabContact" onclick="selectSection('contact')">Contact</button>
+      <button type="button" class="sw-btn" data-sec="privacy" data-i="tabPrivacy" onclick="selectSection('privacy')">Privacy Policy</button>
       <button type="button" class="sw-btn" data-sec="terms" data-i="tabTerms" onclick="selectSection('terms')">Terms</button>
       <button type="button" class="sw-btn" data-sec="disclaimer" data-i="tabDisclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
       <button type="button" class="sw-btn" data-sec="all" data-i="tabAll" onclick="selectSection('all')">All Sections</button>
@@ -145,17 +157,22 @@
 
   <section class="info-card is-visible" id="about">
     <h1 data-i="aboutH">01 — About Colette-Calculator</h1>
-    <p data-i="aboutP">Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.</p>
+    <p data-i="aboutP">Colette-Calculator is an independent, free suite of practical online calculators designed for employees, freelancers, payroll administrators, builders, and roof framers.</p>
     <ul>
-      <li data-i="aboutL1">Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes &harr; hundredths (1/100e) converter.</li>
-      <li data-i="aboutL2">Page 2 (Tools 04–06): Weekly timesheet with local save, overtime pay estimator, and hip roof framing calculator with live SVG diagram.</li>
-      <li data-i="aboutL3">Privacy: All calculations run directly in your browser without sending your inputs to an external server.</li>
+      <li data-i="aboutL1">Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes &harr; decimal hundredths (1/100e) converter for accurate payroll and timesheet checks.</li>
+      <li data-i="aboutL2">Page 2 (Tools 04–06): Weekly timesheet tracker with local browser storage, overtime pay estimator, and hip roof framing calculator with a live geometric SVG diagram.</li>
+      <li data-i="aboutL3">Fast &amp; Browser-Based: Every calculation runs directly on your device without requiring registration or uploading personal work logs.</li>
     </ul>
   </section>
 
   <section class="info-card" id="contact">
     <h2 data-i="contactH">02 — Contact</h2>
-    <p data-i="contactP">Have a question, bug report, or feature idea? Fill out the fields below and send your message.</p>
+    <p data-i="contactP">Have a question about one of the calculators, a suggestion for a new tool, or a bug to report? Reach out directly by email or use the message form below.</p>
+    <div class="email-box">
+      <strong data-i="directEmailLbl">Direct Email:</strong>
+      <a href="mailto:contact@colette-calculator.com">contact@colette-calculator.com</a>
+      <div style="font-size:0.82rem; color:#475569; margin-top:4px;" data-i="responseTime">We typically respond within 1–2 business days.</div>
+    </div>
     <form id="contactForm" onsubmit="return sendContactMessage(event)">
       <div class="field">
         <label for="cName" data-i="lblName">Your Name</label>
@@ -178,22 +195,33 @@
     </form>
   </section>
 
-  <section class="info-card" id="terms">
-    <h2 data-i="termsH">03 — Terms of Use</h2>
-    <p data-i="termsP">By using Colette-Calculator, you agree to the following terms:</p>
+  <section class="info-card" id="privacy">
+    <h2 data-i="privH">03 — Privacy Policy</h2>
+    <p data-i="privP">Colette-Calculator respects your privacy. This policy explains what data is processed when you visit and use our calculators.</p>
     <ul>
-      <li data-i="termsL1">Free Access: Calculators are provided free of charge for personal and work reference.</li>
-      <li data-i="termsL2">Browser Storage: Weekly timesheet entries are saved locally in your browser's localStorage and can be cleared by resetting or clearing site data.</li>
-      <li data-i="termsL3">Availability: Tools are maintained on a best-effort basis without uptime guarantees.</li>
+      <li data-i="privL1">Calculator Inputs &amp; Local Storage: Numbers, hours, and weekly timesheet entries are processed locally in your browser. When you save a weekly sheet, data is stored only in your device's localStorage and is never transmitted to our servers.</li>
+      <li data-i="privL2">Advertising &amp; Cookies (Google AdSense): We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites on the Internet.</li>
+      <li data-i="privL3">Managing Ad Personalization: Users may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com) or by adjusting cookie preferences in their web browser.</li>
+      <li data-i="privL4">Contact Information: If you contact us by email or through the contact form, your name and email address are used solely to reply to your inquiry.</li>
+    </ul>
+  </section>
+
+  <section class="info-card" id="terms">
+    <h2 data-i="termsH">04 — Terms of Use</h2>
+    <p data-i="termsP">By accessing and using Colette-Calculator, you agree to the following terms of use:</p>
+    <ul>
+      <li data-i="termsL1">Permitted Use: All calculators and diagrams are provided free of charge for personal, educational, and professional estimation purposes.</li>
+      <li data-i="termsL2">User Responsibility: You are responsible for verifying critical payroll, tax, or construction measurements independently before relying on them.</li>
+      <li data-i="termsL3">Service Availability: Tools are provided "as is" and maintained on a best-effort basis without guarantees of uninterrupted availability.</li>
     </ul>
   </section>
 
   <section class="info-card" id="disclaimer">
-    <h2 data-i="discH">04 — Disclaimer</h2>
-    <p data-i="discP">All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
+    <h2 data-i="discH">05 — Disclaimer</h2>
+    <p data-i="discP">All calculations, conversions, and roof framing diagrams on Colette-Calculator are provided for informational and estimation purposes only:</p>
     <ul>
-      <li data-i="discL1">Hours &amp; Pay: Overtime and pay estimates do not replace official payroll records, tax rules, or employment contracts.</li>
-      <li data-i="discL2">Roof Framing: Hip roof lengths, pitches, cut angles, and surface areas are theoretical values and should always be verified on site before cutting or building.</li>
+      <li data-i="discL1">Hours, Hundredths &amp; Pay: Time conversions and overtime pay estimates are general guides and do not replace official employer payroll systems, collective bargaining agreements, or local labor laws.</li>
+      <li data-i="discL2">Hip Roof Framing: Calculated rafter lengths, slopes, cut angles, and roof surface areas are theoretical geometric values and must always be verified on site by a qualified builder or carpenter before cutting materials.</li>
     </ul>
   </section>
 
@@ -207,6 +235,7 @@
       <a href="page2.html" data-i="navP2">Page 2 (Tools 04–06)</a>
       <a href="pages.html#about" data-sec="about" data-i="tabAbout" onclick="return switchFooterPage(event, 'about')">About</a>
       <a href="pages.html#contact" data-sec="contact" data-i="tabContact" onclick="return switchFooterPage(event, 'contact')">Contact</a>
+      <a href="pages.html#privacy" data-sec="privacy" data-i="tabPrivacy" onclick="return switchFooterPage(event, 'privacy')">Privacy Policy</a>
       <a href="pages.html#terms" data-sec="terms" data-i="tabTerms" onclick="return switchFooterPage(event, 'terms')">Terms</a>
       <a href="pages.html#disclaimer" data-sec="disclaimer" data-i="tabDisclaimer" onclick="return switchFooterPage(event, 'disclaimer')">Disclaimer</a>
     </div>
@@ -214,7 +243,7 @@
 </footer>
 
 <script>
-var VALID_SECTIONS = ["about", "contact", "terms", "disclaimer"];
+var VALID_SECTIONS = ["about", "contact", "privacy", "terms", "disclaimer"];
 var currentLang = "en";
 
 var I18N = {
@@ -225,31 +254,40 @@ var I18N = {
     swLabel: "Switcher Bar:",
     tabAbout: "About",
     tabContact: "Contact",
+    tabPrivacy: "Privacy Policy",
     tabTerms: "Terms",
     tabDisclaimer: "Disclaimer",
     tabAll: "All Sections",
     aboutH: "01 — About Colette-Calculator",
-    aboutP: "Colette-Calculator is a free suite of online calculators built for employees, freelancers, payroll checks, builders, and roof framers.",
-    aboutL1: "Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes ↔ hundredths (1/100e) converter.",
-    aboutL2: "Page 2 (Tools 04–06): Weekly timesheet with local save, overtime pay estimator, and hip roof framing calculator with live SVG diagram.",
-    aboutL3: "Privacy: All calculations run directly in your browser without sending your inputs to an external server.",
+    aboutP: "Colette-Calculator is an independent, free suite of practical online calculators designed for employees, freelancers, payroll administrators, builders, and roof framers.",
+    aboutL1: "Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes ↔ decimal hundredths (1/100e) converter for accurate payroll and timesheet checks.",
+    aboutL2: "Page 2 (Tools 04–06): Weekly timesheet tracker with local browser storage, overtime pay estimator, and hip roof framing calculator with a live geometric SVG diagram.",
+    aboutL3: "Fast & Browser-Based: Every calculation runs directly on your device without requiring registration or uploading personal work logs.",
     contactH: "02 — Contact",
-    contactP: "Have a question, bug report, or feature idea? Fill out the fields below and send your message.",
+    contactP: "Have a question about one of the calculators, a suggestion for a new tool, or a bug to report? Reach out directly by email or use the message form below.",
+    directEmailLbl: "Direct Email:",
+    responseTime: "We typically respond within 1–2 business days.",
     lblName: "Your Name",
     lblEmail: "Your Email",
     lblSubject: "Subject",
     lblMsg: "Message",
     btnSend: "Send Message",
     sentMsg: "Thank you, {name}! Your message has been sent.",
-    termsH: "03 — Terms of Use",
-    termsP: "By using Colette-Calculator, you agree to the following terms:",
-    termsL1: "Free Access: Calculators are provided free of charge for personal and work reference.",
-    termsL2: "Browser Storage: Weekly timesheet entries are saved locally in your browser's localStorage and can be cleared by resetting or clearing site data.",
-    termsL3: "Availability: Tools are maintained on a best-effort basis without uptime guarantees.",
-    discH: "04 — Disclaimer",
-    discP: "All calculations and diagrams on Colette-Calculator are provided for informational and estimation purposes only:",
-    discL1: "Hours & Pay: Overtime and pay estimates do not replace official payroll records, tax rules, or employment contracts.",
-    discL2: "Roof Framing: Hip roof lengths, pitches, cut angles, and surface areas are theoretical values and should always be verified on site before cutting or building."
+    privH: "03 — Privacy Policy",
+    privP: "Colette-Calculator respects your privacy. This policy explains what data is processed when you visit and use our calculators.",
+    privL1: "Calculator Inputs & Local Storage: Numbers, hours, and weekly timesheet entries are processed locally in your browser. When you save a weekly sheet, data is stored only in your device's localStorage and is never transmitted to our servers.",
+    privL2: "Advertising & Cookies (Google AdSense): We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites on the Internet.",
+    privL3: "Managing Ad Personalization: Users may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com) or by adjusting cookie preferences in their web browser.",
+    privL4: "Contact Information: If you contact us by email or through the contact form, your name and email address are used solely to reply to your inquiry.",
+    termsH: "04 — Terms of Use",
+    termsP: "By accessing and using Colette-Calculator, you agree to the following terms of use:",
+    termsL1: "Permitted Use: All calculators and diagrams are provided free of charge for personal, educational, and professional estimation purposes.",
+    termsL2: "User Responsibility: You are responsible for verifying critical payroll, tax, or construction measurements independently before relying on them.",
+    termsL3: "Service Availability: Tools are provided \"as is\" and maintained on a best-effort basis without guarantees of uninterrupted availability.",
+    discH: "05 — Disclaimer",
+    discP: "All calculations, conversions, and roof framing diagrams on Colette-Calculator are provided for informational and estimation purposes only:",
+    discL1: "Hours, Hundredths & Pay: Time conversions and overtime pay estimates are general guides and do not replace official employer payroll systems, collective bargaining agreements, or local labor laws.",
+    discL2: "Hip Roof Framing: Calculated rafter lengths, slopes, cut angles, and roof surface areas are theoretical geometric values and must always be verified on site by a qualified builder or carpenter before cutting materials."
   },
   fr: {
     navHome: "Accueil (Outils 01–03)",
@@ -258,31 +296,40 @@ var I18N = {
     swLabel: "Barre de navigation :",
     tabAbout: "À propos",
     tabContact: "Contact",
+    tabPrivacy: "Confidentialité",
     tabTerms: "Conditions",
     tabDisclaimer: "Avertissement",
     tabAll: "Tout afficher",
     aboutH: "01 — À propos de Colette-Calculator",
-    aboutP: "Colette-Calculator est une suite gratuite de calculateurs en ligne pour salariés, indépendants, vérifications de paie et charpentiers.",
-    aboutL1: "Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes (1/100e).",
-    aboutL2: "Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur de toiture en croupe avec schéma SVG.",
-    aboutL3: "Confidentialité : Tous les calculs s'exécutent localement dans votre navigateur sans envoi vers un serveur externe.",
+    aboutP: "Colette-Calculator est une suite indépendante et gratuite de calculateurs pratiques en ligne conçus pour les salariés, indépendants, gestionnaires de paie et charpentiers.",
+    aboutL1: "Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes décimaux (1/100e) pour vérifier vos fiches de paie.",
+    aboutL2: "Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur de toiture en croupe avec schéma SVG en direct.",
+    aboutL3: "Rapide et 100 % navigateur : Chaque calcul s'exécute directement sur votre appareil sans inscription ni envoi de données personnelles.",
     contactH: "02 — Contact",
-    contactP: "Une question, un signalement ou une idée ? Remplissez les champs ci-dessous et envoyez votre message.",
+    contactP: "Une question sur un calculateur, une suggestion d'outil ou un problème à signaler ? Écrivez-nous par e-mail ou utilisez le formulaire ci-dessous.",
+    directEmailLbl: "E-mail direct :",
+    responseTime: "Nous répondons généralement sous 1 à 2 jours ouvrés.",
     lblName: "Votre nom",
     lblEmail: "Votre e-mail",
     lblSubject: "Sujet",
     lblMsg: "Message",
     btnSend: "Envoyer le message",
     sentMsg: "Merci, {name} ! Votre message a bien été envoyé.",
-    termsH: "03 — Conditions d'utilisation",
-    termsP: "En utilisant Colette-Calculator, vous acceptez les conditions suivantes :",
-    termsL1: "Accès gratuit : Les calculateurs sont fournis gratuitement à titre personnel et professionnel.",
-    termsL2: "Stockage navigateur : Les saisies hebdomadaires sont enregistrées localement dans le localStorage de votre navigateur.",
-    termsL3: "Disponibilité : Les outils sont maintenus selon les meilleures possibilités sans garantie de disponibilité continue.",
-    discH: "04 — Avertissement",
-    discP: "Tous les calculs et schémas de Colette-Calculator sont fournis à titre indicatif et d'estimation uniquement :",
-    discL1: "Heures & Paie : Les estimations ne remplacent pas les bulletins de paie officiels, la réglementation ou les contrats de travail.",
-    discL2: "Charpente : Les longueurs, pentes, coupes et surfaces de toiture en croupe sont théoriques et doivent être vérifiées sur chantier."
+    privH: "03 — Politique de confidentialité",
+    privP: "Colette-Calculator respecte votre vie privée. Cette politique explique quelles données sont traitées lors de l'utilisation de nos calculateurs.",
+    privL1: "Saisies & Stockage local : Les heures et feuilles hebdomadaires sont traitées localement dans votre navigateur (localStorage) et ne sont jamais envoyées vers nos serveurs.",
+    privL2: "Publicité & Cookies (Google AdSense) : Nous utilisons Google AdSense pour afficher des annonces. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site ou d'autres sites.",
+    privL3: "Gestion des préférences publicitaires : Vous pouvez désactiver la publicité personnalisée dans les Paramètres des annonces Google (adssettings.google.com) ou via les réglages de cookies de votre navigateur.",
+    privL4: "Données de contact : Si vous nous contactez par e-mail ou via le formulaire, votre nom et votre adresse e-mail sont utilisés uniquement pour répondre à votre demande.",
+    termsH: "04 — Conditions d'utilisation",
+    termsP: "En accédant à Colette-Calculator et en l'utilisant, vous acceptez les conditions suivantes :",
+    termsL1: "Utilisation autorisée : Tous les calculateurs et schémas sont fournis gratuitement à des fins d'estimation personnelle, éducative et professionnelle.",
+    termsL2: "Responsabilité de l'utilisateur : Il vous appartient de vérifier de manière indépendante tout calcul critique de paie, de fiscalité ou de construction.",
+    termsL3: "Disponibilité du service : Les outils sont fournis « en l'état » et maintenus selon les meilleures possibilités sans garantie d'accès ininterrompu.",
+    discH: "05 — Avertissement",
+    discP: "Tous les calculs, conversions et schémas de toiture en croupe sur Colette-Calculator sont fournis à titre indicatif et d'estimation uniquement :",
+    discL1: "Heures, Centièmes & Paie : Les conversions et estimations d'heures supplémentaires sont des repères généraux et ne remplacent pas les bulletins de paie officiels ni le droit du travail.",
+    discL2: "Charpente & Toiture en croupe : Les longueurs de chevrons, pentes, angles de coupe et surfaces sont des valeurs géométriques théoriques à vérifier impérativement sur chantier avant toute découpe."
   }
 };
 
