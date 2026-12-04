@@ -59,6 +59,24 @@
     color: #ffffff;
   }
 
+  .switcher-bar {
+    display: block;
+    background: #dbeafe;
+    border-top: 2px solid #3b82f6;
+    padding: 10px 0;
+  }
+  .switcher-inner {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+  }
+  .switcher-label {
+    font-weight: 900;
+    font-size: 0.85rem;
+    color: #0f172a;
+    text-transform: uppercase;
+  }
   .sw-btn {
     padding: 8px 15px;
     border-radius: 8px;
@@ -95,6 +113,11 @@
     padding: 12px 16px;
     margin-bottom: 16px;
     font-size: 0.94rem;
+  }
+  .response-note {
+    font-size: 0.82rem;
+    color: #475569;
+    margin-top: 4px;
   }
   .field { margin-bottom: 12px; }
   .field label { display: block; font-size: 0.84rem; font-weight: 800; margin-bottom: 4px; }
@@ -133,22 +156,22 @@
         <a href="pages.html" class="active" data-i="navInfo">About &amp; Legal</a>
       </nav>
       <div class="lang-switcher" id="langSwitcher" role="group" aria-label="Language switcher">
-        <button type="button" id="btnLangEN" class="lang-opt active" onclick="setLang('en')">EN</button>
-        <button type="button" id="btnLangFR" class="lang-opt" onclick="setLang('fr')">FR</button>
+        <button type="button" id="btnLangEN" class="lang-opt active" data-lang-btn="en">EN</button>
+        <button type="button" id="btnLangFR" class="lang-opt" data-lang-btn="fr">FR</button>
       </div>
     </div>
   </div>
 
   <!-- VISIBLE SWITCHER BAR -->
-  <div id="switcherBar" style="display:block !important; visibility:visible !important; background:#dbeafe; border-top:2px solid #3b82f6; padding:10px 0;">
-    <div class="container" style="display:flex !important; flex-wrap:wrap; align-items:center; gap:8px;">
-      <span style="font-weight:900; font-size:0.85rem; color:#0f172a; text-transform:uppercase;" data-i="swLabel">Switcher Bar:</span>
-      <button type="button" class="sw-btn active" data-sec="about" data-i="tabAbout" onclick="selectSection('about')">About</button>
-      <button type="button" class="sw-btn" data-sec="contact" data-i="tabContact" onclick="selectSection('contact')">Contact</button>
-      <button type="button" class="sw-btn" data-sec="privacy" data-i="tabPrivacy" onclick="selectSection('privacy')">Privacy Policy</button>
-      <button type="button" class="sw-btn" data-sec="terms" data-i="tabTerms" onclick="selectSection('terms')">Terms</button>
-      <button type="button" class="sw-btn" data-sec="disclaimer" data-i="tabDisclaimer" onclick="selectSection('disclaimer')">Disclaimer</button>
-      <button type="button" class="sw-btn" data-sec="all" data-i="tabAll" onclick="selectSection('all')">All Sections</button>
+  <div id="switcherBar" class="switcher-bar">
+    <div class="container switcher-inner">
+      <span class="switcher-label" data-i="swLabel">Switcher Bar:</span>
+      <button type="button" class="sw-btn active" data-sec="about" data-i="tabAbout">About</button>
+      <button type="button" class="sw-btn" data-sec="contact" data-i="tabContact">Contact</button>
+      <button type="button" class="sw-btn" data-sec="privacy" data-i="tabPrivacy">Privacy Policy</button>
+      <button type="button" class="sw-btn" data-sec="terms" data-i="tabTerms">Terms</button>
+      <button type="button" class="sw-btn" data-sec="disclaimer" data-i="tabDisclaimer">Disclaimer</button>
+      <button type="button" class="sw-btn" data-sec="all" data-i="tabAll">All Sections</button>
     </div>
   </div>
 </header>
@@ -171,9 +194,9 @@
     <div class="email-box">
       <strong data-i="directEmailLbl">Direct Email:</strong>
       <a href="mailto:contact@colette-calculator.com">contact@colette-calculator.com</a>
-      <div style="font-size:0.82rem; color:#475569; margin-top:4px;" data-i="responseTime">We typically respond within 1–2 business days.</div>
+      <div class="response-note" data-i="responseTime">We typically respond within 1–2 business days.</div>
     </div>
-    <form id="contactForm" onsubmit="return sendContactMessage(event)">
+    <form id="contactForm">
       <div class="field">
         <label for="cName" data-i="lblName">Your Name</label>
         <input type="text" id="cName" placeholder="e.g. Alex Martin" required>
@@ -233,179 +256,213 @@
     <div class="footer-links">
       <a href="index.html" data-i="navHome">Home (Tools 01–03)</a>
       <a href="page2.html" data-i="navP2">Page 2 (Tools 04–06)</a>
-      <a href="pages.html#about" data-sec="about" data-i="tabAbout" onclick="return switchFooterPage(event, 'about')">About</a>
-      <a href="pages.html#contact" data-sec="contact" data-i="tabContact" onclick="return switchFooterPage(event, 'contact')">Contact</a>
-      <a href="pages.html#privacy" data-sec="privacy" data-i="tabPrivacy" onclick="return switchFooterPage(event, 'privacy')">Privacy Policy</a>
-      <a href="pages.html#terms" data-sec="terms" data-i="tabTerms" onclick="return switchFooterPage(event, 'terms')">Terms</a>
-      <a href="pages.html#disclaimer" data-sec="disclaimer" data-i="tabDisclaimer" onclick="return switchFooterPage(event, 'disclaimer')">Disclaimer</a>
+      <a href="pages.html#about" data-sec="about" data-i="tabAbout">About</a>
+      <a href="pages.html#contact" data-sec="contact" data-i="tabContact">Contact</a>
+      <a href="pages.html#privacy" data-sec="privacy" data-i="tabPrivacy">Privacy Policy</a>
+      <a href="pages.html#terms" data-sec="terms" data-i="tabTerms">Terms</a>
+      <a href="pages.html#disclaimer" data-sec="disclaimer" data-i="tabDisclaimer">Disclaimer</a>
     </div>
   </div>
 </footer>
 
 <script>
-var VALID_SECTIONS = ["about", "contact", "privacy", "terms", "disclaimer"];
-var currentLang = "en";
+(function () {
+  var VALID_SECTIONS = ["about", "contact", "privacy", "terms", "disclaimer"];
+  var currentLang = "en";
 
-var I18N = {
-  en: {
-    navHome: "Home (Tools 01–03)",
-    navP2: "Page 2 (Tools 04–06)",
-    navInfo: "About & Legal",
-    swLabel: "Switcher Bar:",
-    tabAbout: "About",
-    tabContact: "Contact",
-    tabPrivacy: "Privacy Policy",
-    tabTerms: "Terms",
-    tabDisclaimer: "Disclaimer",
-    tabAll: "All Sections",
-    aboutH: "01 — About Colette-Calculator",
-    aboutP: "Colette-Calculator is an independent, free suite of practical online calculators designed for employees, freelancers, payroll administrators, builders, and roof framers.",
-    aboutL1: "Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes ↔ decimal hundredths (1/100e) converter for accurate payroll and timesheet checks.",
-    aboutL2: "Page 2 (Tools 04–06): Weekly timesheet tracker with local browser storage, overtime pay estimator, and hip roof framing calculator with a live geometric SVG diagram.",
-    aboutL3: "Fast & Browser-Based: Every calculation runs directly on your device without requiring registration or uploading personal work logs.",
-    contactH: "02 — Contact",
-    contactP: "Have a question about one of the calculators, a suggestion for a new tool, or a bug to report? Reach out directly by email or use the message form below.",
-    directEmailLbl: "Direct Email:",
-    responseTime: "We typically respond within 1–2 business days.",
-    lblName: "Your Name",
-    lblEmail: "Your Email",
-    lblSubject: "Subject",
-    lblMsg: "Message",
-    btnSend: "Send Message",
-    sentMsg: "Thank you, {name}! Your message has been sent.",
-    privH: "03 — Privacy Policy",
-    privP: "Colette-Calculator respects your privacy. This policy explains what data is processed when you visit and use our calculators.",
-    privL1: "Calculator Inputs & Local Storage: Numbers, hours, and weekly timesheet entries are processed locally in your browser. When you save a weekly sheet, data is stored only in your device's localStorage and is never transmitted to our servers.",
-    privL2: "Advertising & Cookies (Google AdSense): We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites on the Internet.",
-    privL3: "Managing Ad Personalization: Users may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com) or by adjusting cookie preferences in their web browser.",
-    privL4: "Contact Information: If you contact us by email or through the contact form, your name and email address are used solely to reply to your inquiry.",
-    termsH: "04 — Terms of Use",
-    termsP: "By accessing and using Colette-Calculator, you agree to the following terms of use:",
-    termsL1: "Permitted Use: All calculators and diagrams are provided free of charge for personal, educational, and professional estimation purposes.",
-    termsL2: "User Responsibility: You are responsible for verifying critical payroll, tax, or construction measurements independently before relying on them.",
-    termsL3: "Service Availability: Tools are provided "as is" and maintained on a best-effort basis without guarantees of uninterrupted availability.",
-    discH: "05 — Disclaimer",
-    discP: "All calculations, conversions, and roof framing diagrams on Colette-Calculator are provided for informational and estimation purposes only:",
-    discL1: "Hours, Hundredths & Pay: Time conversions and overtime pay estimates are general guides and do not replace official employer payroll systems, collective bargaining agreements, or local labor laws.",
-    discL2: "Hip Roof Framing: Calculated rafter lengths, slopes, cut angles, and roof surface areas are theoretical geometric values and must always be verified on site by a qualified builder or carpenter before cutting materials."
-  },
-  fr: {
-    navHome: "Accueil (Outils 01–03)",
-    navP2: "Page 2 (Outils 04–06)",
-    navInfo: "À propos & Légal",
-    swLabel: "Barre de navigation :",
-    tabAbout: "À propos",
-    tabContact: "Contact",
-    tabPrivacy: "Confidentialité",
-    tabTerms: "Conditions",
-    tabDisclaimer: "Avertissement",
-    tabAll: "Tout afficher",
-    aboutH: "01 — À propos de Colette-Calculator",
-    aboutP: "Colette-Calculator est une suite indépendante et gratuite de calculateurs pratiques en ligne conçus pour les salariés, indépendants, gestionnaires de paie et charpentiers.",
-    aboutL1: "Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes décimaux (1/100e) pour vérifier vos fiches de paie.",
-    aboutL2: "Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur de toiture en croupe avec schéma SVG en direct.",
-    aboutL3: "Rapide et 100 % navigateur : Chaque calcul s'exécute directement sur votre appareil sans inscription ni envoi de données personnelles.",
-    contactH: "02 — Contact",
-    contactP: "Une question sur un calculateur, une suggestion d'outil ou un problème à signaler ? Écrivez-nous par e-mail ou utilisez le formulaire ci-dessous.",
-    directEmailLbl: "E-mail direct :",
-    responseTime: "Nous répondons généralement sous 1 à 2 jours ouvrés.",
-    lblName: "Votre nom",
-    lblEmail: "Votre e-mail",
-    lblSubject: "Sujet",
-    lblMsg: "Message",
-    btnSend: "Envoyer le message",
-    sentMsg: "Merci, {name} ! Votre message a bien été envoyé.",
-    privH: "03 — Politique de confidentialité",
-    privP: "Colette-Calculator respecte votre vie privée. Cette politique explique quelles données sont traitées lors de l'utilisation de nos calculateurs.",
-    privL1: "Saisies & Stockage local : Les heures et feuilles hebdomadaires sont traitées localement dans votre navigateur (localStorage) et ne sont jamais envoyées vers nos serveurs.",
-    privL2: "Publicité & Cookies (Google AdSense) : Nous utilisons Google AdSense pour afficher des annonces. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site ou d'autres sites.",
-    privL3: "Gestion des préférences publicitaires : Vous pouvez désactiver la publicité personnalisée dans les Paramètres des annonces Google (adssettings.google.com) ou via les réglages de cookies de votre navigateur.",
-    privL4: "Données de contact : Si vous nous contactez par e-mail ou via le formulaire, votre nom et votre adresse e-mail sont utilisés uniquement pour répondre à votre demande.",
-    termsH: "04 — Conditions d'utilisation",
-    termsP: "En accédant à Colette-Calculator et en l'utilisant, vous acceptez les conditions suivantes :",
-    termsL1: "Utilisation autorisée : Tous les calculateurs et schémas sont fournis gratuitement à des fins d'estimation personnelle, éducative et professionnelle.",
-    termsL2: "Responsabilité de l'utilisateur : Il vous appartient de vérifier de manière indépendante tout calcul critique de paie, de fiscalité ou de construction.",
-    termsL3: "Disponibilité du service : Les outils sont fournis « en l'état » et maintenus selon les meilleures possibilités sans garantie d'accès ininterrompu.",
-    discH: "05 — Avertissement",
-    discP: "Tous les calculs, conversions et schémas de toiture en croupe sur Colette-Calculator sont fournis à titre indicatif et d'estimation uniquement :",
-    discL1: "Heures, Centièmes & Paie : Les conversions et estimations d'heures supplémentaires sont des repères généraux et ne remplacent pas les bulletins de paie officiels ni le droit du travail.",
-    discL2: "Charpente & Toiture en croupe : Les longueurs de chevrons, pentes, angles de coupe et surfaces sont des valeurs géométriques théoriques à vérifier impérativement sur chantier avant toute découpe."
+  var I18N = {
+    en: {
+      navHome: "Home (Tools 01–03)",
+      navP2: "Page 2 (Tools 04–06)",
+      navInfo: "About & Legal",
+      swLabel: "Switcher Bar:",
+      tabAbout: "About",
+      tabContact: "Contact",
+      tabPrivacy: "Privacy Policy",
+      tabTerms: "Terms",
+      tabDisclaimer: "Disclaimer",
+      tabAll: "All Sections",
+      aboutH: "01 — About Colette-Calculator",
+      aboutP: "Colette-Calculator is an independent, free suite of practical online calculators designed for employees, freelancers, payroll administrators, builders, and roof framers.",
+      aboutL1: "Page 1 (Tools 01–03): Time slot adder, break subtractor, and hours-minutes ↔ decimal hundredths (1/100e) converter for accurate payroll and timesheet checks.",
+      aboutL2: "Page 2 (Tools 04–06): Weekly timesheet tracker with local browser storage, overtime pay estimator, and hip roof framing calculator with a live geometric SVG diagram.",
+      aboutL3: "Fast & Browser-Based: Every calculation runs directly on your device without requiring registration or uploading personal work logs.",
+      contactH: "02 — Contact",
+      contactP: "Have a question about one of the calculators, a suggestion for a new tool, or a bug to report? Reach out directly by email or use the message form below.",
+      directEmailLbl: "Direct Email:",
+      responseTime: "We typically respond within 1–2 business days.",
+      lblName: "Your Name",
+      lblEmail: "Your Email",
+      lblSubject: "Subject",
+      lblMsg: "Message",
+      btnSend: "Send Message",
+      sentMsg: "Thank you, {name}! Your message has been sent.",
+      privH: "03 — Privacy Policy",
+      privP: "Colette-Calculator respects your privacy. This policy explains what data is processed when you visit and use our calculators.",
+      privL1: "Calculator Inputs & Local Storage: Numbers, hours, and weekly timesheet entries are processed locally in your browser. When you save a weekly sheet, data is stored only in your device's localStorage and is never transmitted to our servers.",
+      privL2: "Advertising & Cookies (Google AdSense): We use Google AdSense to display advertisements. Third-party vendors, including Google, use cookies to serve ads based on your prior visits to this website or other websites on the Internet.",
+      privL3: "Managing Ad Personalization: Users may opt out of personalized advertising by visiting Google Ads Settings (adssettings.google.com) or by adjusting cookie preferences in their web browser.",
+      privL4: "Contact Information: If you contact us by email or through the contact form, your name and email address are used solely to reply to your inquiry.",
+      termsH: "04 — Terms of Use",
+      termsP: "By accessing and using Colette-Calculator, you agree to the following terms of use:",
+      termsL1: "Permitted Use: All calculators and diagrams are provided free of charge for personal, educational, and professional estimation purposes.",
+      termsL2: "User Responsibility: You are responsible for verifying critical payroll, tax, or construction measurements independently before relying on them.",
+      termsL3: "Service Availability: Tools are provided 'as is' and maintained on a best-effort basis without guarantees of uninterrupted availability.",
+      discH: "05 — Disclaimer",
+      discP: "All calculations, conversions, and roof framing diagrams on Colette-Calculator are provided for informational and estimation purposes only:",
+      discL1: "Hours, Hundredths & Pay: Time conversions and overtime pay estimates are general guides and do not replace official employer payroll systems, collective bargaining agreements, or local labor laws.",
+      discL2: "Hip Roof Framing: Calculated rafter lengths, slopes, cut angles, and roof surface areas are theoretical geometric values and must always be verified on site by a qualified builder or carpenter before cutting materials."
+    },
+    fr: {
+      navHome: "Accueil (Outils 01–03)",
+      navP2: "Page 2 (Outils 04–06)",
+      navInfo: "À propos & Légal",
+      swLabel: "Barre de navigation :",
+      tabAbout: "À propos",
+      tabContact: "Contact",
+      tabPrivacy: "Confidentialité",
+      tabTerms: "Conditions",
+      tabDisclaimer: "Avertissement",
+      tabAll: "Tout afficher",
+      aboutH: "01 — À propos de Colette-Calculator",
+      aboutP: "Colette-Calculator est une suite indépendante et gratuite de calculateurs pratiques en ligne conçus pour les salariés, indépendants, gestionnaires de paie et charpentiers.",
+      aboutL1: "Page 1 (Outils 01–03) : Additionneur de plages horaires, soustracteur de pauses et convertisseur heures-minutes ↔ centièmes décimaux (1/100e) pour vérifier vos fiches de paie.",
+      aboutL2: "Page 2 (Outils 04–06) : Feuille de pointage hebdomadaire avec sauvegarde locale, estimateur d'heures supplémentaires et calculateur de toiture en croupe avec schéma SVG en direct.",
+      aboutL3: "Rapide et 100 % navigateur : Chaque calcul s'exécute directement sur votre appareil sans inscription ni envoi de données personnelles.",
+      contactH: "02 — Contact",
+      contactP: "Une question sur un calculateur, une suggestion d'outil ou un problème à signaler ? Écrivez-nous par e-mail ou utilisez le formulaire ci-dessous.",
+      directEmailLbl: "E-mail direct :",
+      responseTime: "Nous répondons généralement sous 1 à 2 jours ouvrés.",
+      lblName: "Votre nom",
+      lblEmail: "Votre e-mail",
+      lblSubject: "Sujet",
+      lblMsg: "Message",
+      btnSend: "Envoyer le message",
+      sentMsg: "Merci, {name} ! Votre message a bien été envoyé.",
+      privH: "03 — Politique de confidentialité",
+      privP: "Colette-Calculator respecte votre vie privée. Cette politique explique quelles données sont traitées lors de l'utilisation de nos calculateurs.",
+      privL1: "Saisies & Stockage local : Les heures et feuilles hebdomadaires sont traitées localement dans votre navigateur (localStorage) et ne sont jamais envoyées vers nos serveurs.",
+      privL2: "Publicité & Cookies (Google AdSense) : Nous utilisons Google AdSense pour afficher des annonces. Des fournisseurs tiers, dont Google, utilisent des cookies pour diffuser des annonces en fonction de vos visites précédentes sur ce site ou d'autres sites.",
+      privL3: "Gestion des préférences publicitaires : Vous pouvez désactiver la publicité personnalisée dans les Paramètres des annonces Google (adssettings.google.com) ou via les réglages de cookies de votre navigateur.",
+      privL4: "Données de contact : Si vous nous contactez par e-mail ou via le formulaire, votre nom et votre adresse e-mail sont utilisés uniquement pour répondre à votre demande.",
+      termsH: "04 — Conditions d'utilisation",
+      termsP: "En accédant à Colette-Calculator et en l'utilisant, vous acceptez les conditions suivantes :",
+      termsL1: "Utilisation autorisée : Tous les calculateurs et schémas sont fournis gratuitement à des fins d'estimation personnelle, éducative et professionnelle.",
+      termsL2: "Responsabilité de l'utilisateur : Il vous appartient de vérifier de manière indépendante tout calcul critique de paie, de fiscalité ou de construction.",
+      termsL3: "Disponibilité du service : Les outils sont fournis « en l'état » et maintenus selon les meilleures possibilités sans garantie d'accès ininterrompu.",
+      discH: "05 — Avertissement",
+      discP: "Tous les calculs, conversions et schémas de toiture en croupe sur Colette-Calculator sont fournis à titre indicatif et d'estimation uniquement :",
+      discL1: "Heures, Centièmes & Paie : Les conversions et estimations d'heures supplémentaires sont des repères généraux et ne remplacent pas les bulletins de paie officiels ni le droit du travail.",
+      discL2: "Charpente & Toiture en croupe : Les longueurs de chevrons, pentes, angles de coupe et surfaces sont des valeurs géométriques théoriques à vérifier impérativement sur chantier avant toute découpe."
+    }
+  };
+
+  function applyLang() {
+    var dict = I18N[currentLang] || I18N.en;
+    document.documentElement.lang = currentLang;
+    var bEn = document.getElementById("btnLangEN");
+    var bFr = document.getElementById("btnLangFR");
+    if (bEn) bEn.classList.toggle("active", currentLang === "en");
+    if (bFr) bFr.classList.toggle("active", currentLang === "fr");
+    var nodes = document.querySelectorAll("[data-i]");
+    for (var i = 0; i < nodes.length; i++) {
+      var key = nodes[i].getAttribute("data-i");
+      if (dict[key]) nodes[i].textContent = dict[key];
+    }
   }
-};
 
-function applyLang() {
-  var dict = I18N[currentLang] || I18N.en;
-  document.documentElement.lang = currentLang;
-  var bEn = document.getElementById("btnLangEN");
-  var bFr = document.getElementById("btnLangFR");
-  if (bEn) bEn.classList.toggle("active", currentLang === "en");
-  if (bFr) bFr.classList.toggle("active", currentLang === "fr");
-  var nodes = document.querySelectorAll("[data-i]");
-  for (var i = 0; i < nodes.length; i++) {
-    var key = nodes[i].getAttribute("data-i");
-    if (dict[key]) nodes[i].textContent = dict[key];
+  function setLang(lang) {
+    currentLang = lang === "fr" ? "fr" : "en";
+    try { localStorage.setItem("colette_lang", currentLang); } catch (e) {}
+    applyLang();
   }
-}
 
-function setLang(lang) {
-  currentLang = lang === "fr" ? "fr" : "en";
-  try { localStorage.setItem("colette_lang", currentLang); } catch (e) {}
-  applyLang();
-}
-
-function selectSection(sec) {
-  var target = (sec === "all" || VALID_SECTIONS.indexOf(sec) !== -1) ? sec : "about";
-  for (var i = 0; i < VALID_SECTIONS.length; i++) {
-    var id = VALID_SECTIONS[i];
-    var card = document.getElementById(id);
-    if (card) card.classList.toggle("is-visible", target === "all" || id === target);
+  function selectSection(sec) {
+    var target = (sec === "all" || VALID_SECTIONS.indexOf(sec) !== -1) ? sec : "about";
+    for (var i = 0; i < VALID_SECTIONS.length; i++) {
+      var id = VALID_SECTIONS[i];
+      var card = document.getElementById(id);
+      if (card) card.classList.toggle("is-visible", target === "all" || id === target);
+    }
+    var btns = document.querySelectorAll(".sw-btn");
+    for (var j = 0; j < btns.length; j++) {
+      btns[j].classList.toggle("active", btns[j].getAttribute("data-sec") === target);
+    }
+    var links = document.querySelectorAll(".footer-links a[data-sec]");
+    for (var k = 0; k < links.length; k++) {
+      links[k].classList.toggle("active-link", links[k].getAttribute("data-sec") === target);
+    }
+    if (window.location.hash !== "#" + target) {
+      try { history.replaceState(null, "", "#" + target); } catch (e) { window.location.hash = target; }
+    }
   }
-  var btns = document.querySelectorAll(".sw-btn");
-  for (var j = 0; j < btns.length; j++) {
-    btns[j].classList.toggle("active", btns[j].getAttribute("data-sec") === target);
+
+  function initEvents() {
+    var langBtns = document.querySelectorAll("[data-lang-btn]");
+    for (var i = 0; i < langBtns.length; i++) {
+      langBtns[i].addEventListener("click", function () {
+        setLang(this.getAttribute("data-lang-btn"));
+      });
+    }
+
+    var swBtns = document.querySelectorAll(".sw-btn[data-sec]");
+    for (var j = 0; j < swBtns.length; j++) {
+      swBtns[j].addEventListener("click", function () {
+        selectSection(this.getAttribute("data-sec"));
+      });
+    }
+
+    var fLinks = document.querySelectorAll(".footer-links a[data-sec]");
+    for (var k = 0; k < fLinks.length; k++) {
+      fLinks[k].addEventListener("click", function (e) {
+        e.preventDefault();
+        selectSection(this.getAttribute("data-sec"));
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      });
+    }
+
+    var form = document.getElementById("contactForm");
+    if (form) {
+      form.addEventListener("submit", function (e) {
+        e.preventDefault();
+        var nameInput = document.getElementById("cName");
+        var status = document.getElementById("contactStatus");
+        var dict = I18N[currentLang] || I18N.en;
+        var nameVal = nameInput ? nameInput.value.trim() : "";
+        if (status) {
+          status.textContent = dict.sentMsg.replace("{name}", nameVal || "there");
+          status.style.display = "block";
+        }
+        form.reset();
+        setTimeout(function () {
+          if (status) status.style.display = "none";
+        }, 4000);
+      });
+    }
   }
-  var links = document.querySelectorAll(".footer-links a[data-sec]");
-  for (var k = 0; k < links.length; k++) {
-    links[k].classList.toggle("active-link", links[k].getAttribute("data-sec") === target);
+
+  function syncFromHash() {
+    var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
+    selectSection(h || "about");
   }
-  if (window.location.hash !== "#" + target) {
-    history.replaceState(null, "", "#" + target);
+
+  function boot() {
+    try {
+      var saved = localStorage.getItem("colette_lang");
+      if (saved === "en" || saved === "fr") currentLang = saved;
+    } catch (e) {}
+    initEvents();
+    applyLang();
+    syncFromHash();
   }
-}
 
-function switchFooterPage(e, sec) {
-  e.preventDefault();
-  selectSection(sec);
-  window.scrollTo({ top: 0, behavior: "smooth" });
-  return false;
-}
-
-function sendContactMessage(e) {
-  e.preventDefault();
-  var name = document.getElementById("cName").value.trim();
-  var status = document.getElementById("contactStatus");
-  var dict = I18N[currentLang] || I18N.en;
-  status.textContent = dict.sentMsg.replace("{name}", name);
-  status.style.display = "block";
-  document.getElementById("contactForm").reset();
-  setTimeout(function () { status.style.display = "none"; }, 4000);
-  return false;
-}
-
-function syncFromHash() {
-  var h = (window.location.hash || "").replace(/^#/, "").toLowerCase();
-  selectSection(h || "about");
-}
-
-window.addEventListener("hashchange", syncFromHash);
-document.addEventListener("DOMContentLoaded", function () {
-  try {
-    var saved = localStorage.getItem("colette_lang");
-    if (saved === "en" || saved === "fr") currentLang = saved;
-  } catch (e) {}
-  applyLang();
-  syncFromHash();
-});
+  window.addEventListener("hashchange", syncFromHash);
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", boot);
+  } else {
+    boot();
+  }
+})();
 </script>
 </body>
 </html>
